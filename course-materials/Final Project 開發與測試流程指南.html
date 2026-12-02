@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!-- saved from url=(0148)https://moodle.must.edu.mo/pluginfile.php/7008772/mod_resource/content/1/README_%E9%96%8B%E7%99%BC%E8%88%87%E6%B8%AC%E8%A9%A6%E6%B5%81%E7%A8%8B.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+            
+            <title>Final Project 開發與測試流程指南</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="./Final Project 開發與測試流程指南_files/markdown.css">
+<link rel="stylesheet" href="./Final Project 開發與測試流程指南_files/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="final-project-開發與測試流程指南">Final Project 開發與測試流程指南</h1>
+<blockquote>
+<p>本指南帶你從零開始，用 <strong>uv</strong> 建立一個「老師一鍵就能復現」的Final Project項目。
+請按順序完成每一步，遇到問題先看文末的「常見錯誤」。</p>
+</blockquote>
+<hr>
+<h2 id="第-0-步安裝-uv只需做一次">第 0 步：安裝 uv（只需做一次）</h2>
+<p>uv 是一個 Python 環境與套件管理工具，裝了它之後，<strong>不需要自己安裝 Python</strong>，uv 會自動處理。</p>
+<p><strong>Windows</strong>（打開 PowerShell，貼上執行）：</p>
+<pre><code class="language-powershell">powershell <span class="hljs-literal">-ExecutionPolicy</span> ByPass <span class="hljs-literal">-c</span> <span class="hljs-string">"irm https://astral.sh/uv/install.ps1 | iex"</span>
+</code></pre>
+<p><strong>macOS / Linux</strong>（打開終端機 Terminal，貼上執行）：</p>
+<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
+</code></pre>
+<p>安裝完<strong>關掉再重開</strong>終端，輸入以下命令驗證：</p>
+<pre><code class="language-bash">uv --version
+</code></pre>
+<p>看到版本號（例如 <code>uv 0.x.x</code>）就代表成功了。</p>
+<blockquote>
+<p>⚠️ 如果提示找不到命令，請確認你已經<strong>重新打開</strong>終端窗口。</p>
+</blockquote>
+<hr>
+<h2 id="第-1-步為project建立一個獨立文件夾">第 1 步：為Project建立一個獨立文件夾</h2>
+<p>每個Project一個文件夾，<strong>不要</strong>把程序文件散放在桌面或和其他課的檔案混在一起。</p>
+<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> final-project
+<span class="hljs-built_in">cd</span> final-project
+</code></pre>
+<blockquote>
+<p>💡 文件夾名稱建議用英文小寫加連字號（如 <code>final-project</code>），避免中文和空格，可以減少很多奇怪的問題。</p>
+</blockquote>
+<hr>
+<h2 id="第-2-步初始化-uv-project">第 2 步：初始化 uv Project</h2>
+<p>在Project文件夾內執行：</p>
+<pre><code class="language-bash">uv init
+</code></pre>
+<p>uv 會自動生成幾個檔案：</p>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Project設定檔，記錄Project名稱和依賴套件</td>
+</tr>
+<tr>
+<td><code>.python-version</code></td>
+<td>鎖定 Python 版本</td>
+</tr>
+<tr>
+<td><code>main.py</code></td>
+<td>範例程序入口（可以改成你自己的）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>鎖定 Python 版本</strong>（例如統一用 3.12）：</p>
+<pre><code class="language-bash">uv python pin 3.12
+</code></pre>
+<hr>
+<h2 id="第-3-步用-uv-add-安裝需要的套件">第 3 步：用 <code>uv add</code> 安裝需要的套件</h2>
+<pre><code class="language-bash">uv add pandas numpy matplotlib scikit-learn
+</code></pre>
+<p>每執行一次 <code>uv add</code>，uv 會自動：</p>
+<ol>
+<li>建立虛擬環境（<code>.venv/</code> 文件夾，<strong>這個文件夾不用管也不用提交</strong>）</li>
+<li>把套件寫進 <code>pyproject.toml</code></li>
+<li>更新 <code>uv.lock</code>（精確鎖定每個套件的版本——<strong>這是老師能復現你環境的關鍵</strong>）</li>
+</ol>
+<p>之後開發中需要新套件，一律用：</p>
+<pre><code class="language-bash">uv add 套件名
+</code></pre>
+<blockquote>
+<p>🚫 <strong>絕對禁止</strong>用 <code>pip install</code>！那樣裝的套件不會記錄到 <code>uv.lock</code>，老師的電腦上就跑不出來。</p>
+</blockquote>
+<p><strong>如果你要用 Jupyter Notebook：</strong></p>
+<pre><code class="language-bash">uv add --dev jupyter
+</code></pre>
+<hr>
+<h2 id="第-4-步建議的project結構">第 4 步：建議的Project結構</h2>
+<pre><code>final-project/
+├── pyproject.toml        # uv 自動生成
+├── uv.lock               # uv 自動生成（第一次 uv add 後出現）
+├── .python-version       # uv 自動生成
+├── README.md             # 自己寫：如何運行本Project（見第 7 步）
+├── main.py               # 主程式
+├── notebooks/            # Jupyter 筆記本放這裡（如有）
+├── data/                 # 數據檔案放這裡
+│   └── housing.csv
+└── output/               # 程序產生的圖表、結果放這裡
+    └── figure1.png
+</code></pre>
+<hr>
+<h2 id="第-5-步運行你的程式">第 5 步：運行你的程式</h2>
+<p><strong>運行 Python 腳本：</strong></p>
+<pre><code class="language-bash">uv run main.py
+</code></pre>
+<p><strong>啟動 Jupyter：</strong></p>
+<pre><code class="language-bash">uv run jupyter lab
+</code></pre>
+<p>注意：<code>uv run</code> 會自動使用Project的虛擬環境，<strong>不需要手動啟動 venv</strong>，也不要用 <code>python main.py</code>（那會用到系統 Python，環境可能不對）。</p>
+<hr>
+<h2 id="第-6-步開發過程中的三條鐵律">第 6 步：開發過程中的三條鐵律</h2>
+<h3 id="鐵律一只用相對路徑讀寫檔案">鐵律一：只用相對路徑讀寫檔案</h3>
+<p>❌ 錯誤（老師電腦上 100% 報錯）：</p>
+<pre><code class="language-python">df = pd.read_csv(<span class="hljs-string">"C:\\Users\\小明\\Desktop\\data\\housing.csv"</span>)
+df = pd.read_csv(<span class="hljs-string">"/Users/ming/Downloads/housing.csv"</span>)
+</code></pre>
+<p>✅ 正確（任何電腦都能跑）：</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+DATA_DIR = Path(<span class="hljs-string">"data"</span>)
+df = pd.read_csv(DATA_DIR / <span class="hljs-string">"housing.csv"</span>)
+</code></pre>
+<h3 id="鐵律二固定隨機種子">鐵律二：固定隨機種子</h3>
+<p>凡是有隨機性的地方（抽樣、train_test_split、模型訓練），都要固定種子，保證老師跑出來的結果和你的一樣：</p>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+np.random.seed(<span class="hljs-number">42</span>)
+
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="hljs-number">0.2</span>, random_state=<span class="hljs-number">42</span>)
+</code></pre>
+<h3 id="鐵律三結果輸出到-output-資料夾">鐵律三：結果輸出到 <code>output/</code> 資料夾</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+Path(<span class="hljs-string">"output"</span>).mkdir(exist_ok=<span class="hljs-literal">True</span>)
+plt.savefig(<span class="hljs-string">"output/figure1.png"</span>, dpi=<span class="hljs-number">150</span>)
+</code></pre>
+<hr>
+<h2 id="第-7-步寫好你自己的-readmemd">第 7 步：寫好你自己的 <a href="http://readme.html/">README.md</a></h2>
+<p>在Project根目錄建一個 <code>README.md</code>，至少包含：</p>
+<pre><code class="language-markdown"><span class="hljs-section"># Project名稱</span>
+組別：G03　組員：編號+姓名，例如：3張三、18李四
+
+<span class="hljs-section">## 如何運行</span>
+uv sync
+uv run main.py
+
+<span class="hljs-section">## 預期結果</span>
+運行約 2 分鐘，在 output/ 生成 figure1.png（準確率約 0.87）。
+</code></pre>
+<p>這份 README 是老師批改時的說明書，寫清楚「一條命令復現 + 預期看到什麼」。</p>
+<hr>
+<h2 id="日常開發循環記住這四條命令就夠了">日常開發循環（記住這四條命令就夠了）</h2>
+<pre><code class="language-bash">uv add 某套件        <span class="hljs-comment"># 需要新套件時</span>
+uv run main.py       <span class="hljs-comment"># 運行程序</span>
+uv run jupyter lab   <span class="hljs-comment"># 用 notebook 時</span>
+uv <span class="hljs-built_in">sync</span>              <span class="hljs-comment"># 組員改動了依賴、你拉取更新後，同步環境</span>
+</code></pre>
+<p><strong>小組協作提示</strong>：如果組員傳給你更新後的Project檔案（例如 <code>pyproject.toml</code> 和 <code>uv.lock</code> 變了），先跑一次 <code>uv sync</code>，環境就會自動對齊到最新狀態。</p>
+<hr>
+<h2 id="常見錯誤速查">常見錯誤速查</h2>
+<table>
+<thead>
+<tr>
+<th>症狀</th>
+<th>原因</th>
+<th>解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>用了 <code>pip install</code> 而不是 <code>uv add</code></td>
+<td>改用 <code>uv add 套件名</code></td>
+</tr>
+<tr>
+<td>老師電腦找不到數據檔</td>
+<td>代碼寫了絕對路徑</td>
+<td>改成 <code>Path("data") / "xxx.csv"</code></td>
+</tr>
+<tr>
+<td>每次跑出來結果不一樣</td>
+<td>沒固定隨機種子</td>
+<td>加 <code>random_state=42</code> / <code>np.random.seed(42)</code></td>
+</tr>
+<tr>
+<td><code>python main.py</code> 報錯但 <code>uv run main.py</code> 正常</td>
+<td>用了系統 Python 而非Project環境</td>
+<td>一律用 <code>uv run</code></td>
+</tr>
+<tr>
+<td>找不到 uv 命令</td>
+<td>安裝後沒重開終端機</td>
+<td>關掉終端機重新打開</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p>完成開發後，請按照《期末Project提交指南》打包 zip 並上傳 Moodle。</p>
+
+            
+            
+        
+        </body></html>
