@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Final Project&#x63d0;&#x4ea4;&#x6307;&#x5357;&#xff1a;&#x6253;&#x5305; zip &#x4e26;&#x4e0a;&#x50b3; Moodle</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="final-project提交指南打包-zip-並上傳-moodle">Final Project提交指南：打包 zip 並上傳 Moodle</h1>
+<blockquote>
+<p>本指南教你把 uv Project打包成一份<strong>乾淨、可復現</strong>的 zip 提交到 Moodle。
+⭐ <strong>最重要的一句話：上傳之前，你必須自己先做一次「解壓 → 重跑」測試。</strong>
+你自己都跑不出來的 zip，老師也一定跑不出來，會直接扣「可重現性」分數。</p>
+</blockquote>
+<hr>
+<h2 id="第-1-步清理project刪除不需要的檔案">第 1 步：清理Project，刪除不需要的檔案</h2>
+<p>進入你的Project文件夾，清理以下內容：</p>
+<table>
+<thead>
+<tr>
+<th>要清理的東西</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.venv/</code> 文件夾</td>
+<td>虛擬環境動輒 1–5 GB，<strong>這是 zip 變大的元兇</strong>。老師會用 <code>uv sync</code> 自動重建，不需要你交</td>
+</tr>
+<tr>
+<td><code>__pycache__/</code> 文件夾</td>
+<td>Python 暫存檔，自動生成，無用</td>
+</tr>
+<tr>
+<td><code>.ipynb_checkpoints/</code></td>
+<td>Jupyter 暫存檔，無用</td>
+</tr>
+<tr>
+<td>無關的大檔案</td>
+<td>例如下載重複的原始數據、安裝包</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <code>.venv</code> 是隱藏文件夾。Windows 檔案總管要在「檢視」勾選「隱藏的項目」才看得到；macOS 按 <code>Cmd + Shift + .</code> 顯示隱藏檔。注意：如果要本地保留開發環境，<strong>不要刪除</strong>該隱藏文件夾！</p>
+</blockquote>
+<hr>
+<h2 id="第-2-步新建一個乾淨的提交文件夾複製必交檔案">第 2 步：新建一個乾淨的提交文件夾，複製必交檔案</h2>
+<p><strong>不要直接壓縮你的開發文件夾。</strong> 正確做法：新建一個文件夾（例如 <code>G03_股價預測</code>），只把以下內容<strong>複製</strong>進去：</p>
+<h3 id="-必交清單">✅ 必交清單</h3>
+<pre><code>G03_房價預測/
+├── pyproject.toml        ★ 必交：Project設定與依賴清單
+├── uv.lock               ★ 必交：版本鎖定檔（復現環境的保證）
+├── .python-version       ★ 必交：Python 版本（隱藏檔，別漏了！）
+├── README.md             ★ 必交：運行說明 + 預期結果
+├── main.py               ★ 主程式（或 notebooks/ 文件夾）
+├── data/                 ★ 數據檔案（≤ 40 MB）
+└── output/               ★ 最終圖表與結果
+</code></pre>
+<h3 id="-絕對不能出現在-zip-裡的東西">❌ 絕對不能出現在 zip 裡的東西</h3>
+<ul>
+<li><code>.venv/</code>（虛擬環境）</li>
+<li><code>__pycache__/</code>、<code>.ipynb_checkpoints/</code></li>
+<li>任何包含 <code>C:\Users\...</code>、<code>/Users/...</code> 絕對路徑才能讀到的檔案</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong><code>.python-version</code> 是隱藏檔，最容易漏。</strong> 複製時確認它有被帶上；如果實在找不到，在Project裡重新執行一次 <code>uv python pin 3.12</code> 就會再生成。</p>
+</blockquote>
+<blockquote>
+<p>⚠️ <strong>數據大小規則</strong>：<code>data/</code> 超過 50 MB 的話，不要塞進 zip——改為在 README 裡寫明下載連結，並附一個 <code>sample_data.csv</code>（&lt;10M）讓老師離線也能跑通流程。</p>
+</blockquote>
+<hr>
+<h2 id="第-3-步壓縮成-zip">第 3 步：壓縮成 zip</h2>
+<p>在提交文件夾（<code>G03_房價預測</code>）上：</p>
+<ul>
+<li><strong>Windows</strong>：右鍵 → 「傳送到」→「壓縮的 (zipped) 文件夾」</li>
+<li><strong>macOS</strong>：右鍵 →「壓縮」</li>
+</ul>
+<p>命名規則：<strong><code>組別_Project名.zip</code></strong>，例如：</p>
+<pre><code>G03_房價預測.zip
+</code></pre>
+<p>檢查大小：<strong>正常應該在 50 MB 左右或更小</strong>。</p>
+<blockquote>
+<p>🚨 <strong>如果 zip 超過 100 MB，幾乎一定是誤打包了 <code>.venv</code> 或超大的數據檔</strong>，請回到第 1 步檢查，不要硬傳。</p>
+</blockquote>
+<hr>
+<h2 id="第-4-步-提交前自我測試必做不做會扣分">第 4 步：⭐ 提交前自我測試（必做，不做會扣分）</h2>
+<p>模擬老師收到你的 zip 後的操作，完整走一遍：</p>
+<ol>
+<li><strong>新建一個臨時文件夾</strong>（例如桌面的 <code>test-unzip</code>），把 zip <strong>解壓到這裡</strong>——不要在原Project裡測試，那樣測不出問題。</li>
+<li>打開終端機，進入解壓出來的文件夾：<pre><code class="language-bash"><span class="hljs-built_in">cd</span> test-unzip/G03_房價預測
+</code></pre>
+</li>
+<li>重建環境：<pre><code class="language-bash">uv <span class="hljs-built_in">sync</span>
+</code></pre>
+uv 會根據 <code>uv.lock</code> 自動安裝正確的 Python 和所有套件。這一步如果報錯，說明你的依賴記錄有問題。</li>
+<li>按你 README 裡寫的方式運行：<pre><code class="language-bash">uv run main.py
+</code></pre>
+或者（notebook Project）：<pre><code class="language-bash">uv run jupyter lab
+</code></pre>
+把所有notebook裡面的Cell從頭到尾執行一遍（Run All）。</li>
+<li><strong>核對結果</strong>：產生的圖表、數字、<code>output/</code> 裡的檔案，和你開發時的結果一致嗎？</li>
+</ol>
+<h3 id="測試結果怎麼辦">測試結果怎麼辦</h3>
+<ul>
+<li>✅ <strong>全部跑通、結果一致</strong> → 這份 zip 才是「乾淨可提交」的，進入第 5 步。</li>
+<li>❌ <strong>任何一步失敗</strong> → <strong>不要上傳！</strong> 回到開發文件夾修問題（最常見：絕對路徑、漏了 <code>uv add</code> 某個套件、忘了固定隨機種子），修改後<strong>從第 1 步重新來過</strong>，再次自測。</li>
+</ul>
+<blockquote>
+<p>💡 這一步通常只要 3–5 分鐘，卻能救回你 10–15% 的「可重現性」分數。</p>
+</blockquote>
+<hr>
+<h2 id="第-5-步上傳-moodle">第 5 步：上傳 Moodle</h2>
+<ol>
+<li>登入 Moodle，進入本課程的「Final Project」提交入口。</li>
+<li>上傳第 4 步<strong>測試通過的那個 zip</strong>（注意：是上傳 zip 本體，不是解壓後的文件夾）。</li>
+<li><strong>每組只需一位組員提交</strong>（小組提交模式，成績全組共享）。</li>
+<li>提交後點進去確認：檔案名正確、能正常顯示、大小合理（約 50 MB）。</li>
+</ol>
+<hr>
+<h2 id="提交前最終檢查清單逐項打勾">提交前最終檢查清單（逐項打勾）</h2>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> zip 內有 <code>pyproject.toml</code>、<code>uv.lock</code>、<code>.python-version</code></li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> zip 內有 <code>README.md</code>，寫明一條命令如何運行、預期結果是什麼</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> zip 內<strong>沒有</strong> <code>.venv/</code>、<code>__pycache__/</code></li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> 代碼全部使用相對路徑（沒有 <code>C:\Users\...</code> 或 <code>/Users/...</code>）</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> 隨機種子已固定（<code>random_state=42</code> 等）</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> <code>data/</code> ≤ 50 MB（超過則改外置連結 + sample data）</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> 已在<strong>臨時文件夾</strong>解壓測試：<code>uv sync</code> 成功、程式跑通、結果一致</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> zip 大小合理（約 50 MB 或更小）</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> 檔名格式為 <code>組別_Project名.zip</code></li>
+</ul>
+<p><strong>全部打勾後，才可以上傳。祝順利！</strong></p>
+
+            
+            
+        </body>
+        </html>

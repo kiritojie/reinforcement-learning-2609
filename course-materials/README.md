@@ -7,9 +7,12 @@
 | `Final Project 開發與測試流程指南.html` | 老师的开发测试流程指南，原样保留 |
 | `Final Project 開發與測試流程指南_files/` | 从所附 ZIP 中取出的网页样式，用于配合 HTML 查看 |
 | `reinforcing_final_project.zip` | 原始资料压缩包，原样保留；内容是上述指南和网页样式，不含项目代码 |
+| `README_提交作業流程.html` | 从 Moodle 下载的老师的 Final Project 提交指南，说明打包、自测及 Moodle 提交流程，原文保留 |
 
 下载 HTML 和配套的 `_files` 文件夹并保持相对位置，即可在浏览器中查看指南。ZIP 可直接下载解压。
 
-课程展示与报告要求的整理版见[仓库首页](../README.md)，以老师发布的原文为准。团队后续的实验和期末项目分别放入 `labs/`、`final-project/`，不要放入本目录。
+提交指南来源为 [Moodle 原始页面](https://moodle.must.edu.mo/pluginfile.php/7008774/mod_resource/content/1/README_%E6%8F%90%E4%BA%A4%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.html)，下载日期为 2026-12-02。其网页样式引用外部 CDN，离线时正文仍可阅读，样式可能无法加载。
+
+课程展示、报告、开发及提交要求的整理版见[仓库首页](../README.md)，以老师发布的原文为准。提交指南里的数据大小有 40 MB 和 50 MB 两种表述，已在首页注明，未改动原文。团队后续的实验和期末项目分别放入 `labs/`、`final-project/`，不要放入本目录。
 
 后续实现需要参考这些材料时，保留原始资料不变，在项目目录中编写自己的代码和说明。

@@ -23,10 +23,11 @@
 
 - [Final Project 開發與測試流程指南.html](course-materials/Final%20Project%20%E9%96%8B%E7%99%BC%E8%88%87%E6%B8%AC%E8%A9%A6%E6%B5%81%E7%A8%8B%E6%8C%87%E5%8D%97.html)
 - [reinforcing_final_project.zip](course-materials/reinforcing_final_project.zip)
+- [README_提交作業流程.html](course-materials/README_%E6%8F%90%E4%BA%A4%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.html)
 
 HTML 配套的样式文件一并保留，下载后可在浏览器中查看。ZIP 原样保存，其内容是开发测试指南及网页样式，不含项目源码。
 
-下面的课程要求整理自老师的 Final Project 截图和开发测试指南；与原始材料有出入时，以老师发布的原文为准。
+下面的课程要求整理自老师的 Final Project 截图、开发测试指南和提交指南；与原始材料有出入时，以老师发布的原文为准。
 
 ## 期末展示要求
 
@@ -120,11 +121,29 @@ final-project/
 
 房价数据 `housing.csv`、scikit-learn、准确率 0.87、运行约两分钟以及 Python 3.12 都是指南中的示例，不能据此认定项目题目、指定算法、性能目标或强制版本。
 
+## 提交打包与验收要求
+
+原文见 [Final Project 提交指南](course-materials/README_%E6%8F%90%E4%BA%A4%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.html)。以下要求针对最终作业包，不是把本仓库的课程参考资料提交到 Moodle。
+
+1. 新建干净的提交文件夹，复制必交内容，不直接压缩整个开发目录。提交包中不包含 `.venv/`、`__pycache__/`、`.ipynb_checkpoints/` 或无关大文件；本机开发环境可以保留。
+2. 包内应包含 `pyproject.toml`、`uv.lock`、`.python-version`、`README.md`、主程序或 `notebooks/`、需要的数据，以及 `output/` 中的最终图表和结果。注意 `.python-version` 是隐藏文件。
+3. README 写清运行命令和预期结果；代码使用相对路径，并固定随机种子。
+4. ZIP 命名为 `组别_Project名.zip`。指南建议大小约 50 MB 或更小；超过 100 MB 时应检查是否误打包环境或过大数据，不能将 100 MB 当作已确认的提交上限。
+5. **提交前必须将 ZIP 解压到新的临时目录**，在解压后的项目目录运行 `uv sync`，再按照项目 README 运行程序。Notebook 项目需要从头到尾 Run All。
+6. 核对输出图表、数值及 `output/` 文件与开发时结果是否一致。任何一步失败，都应修复、重新打包并再次自测。
+7. 在 Moodle 本课程的 Final Project 入口上传测试通过的 ZIP 本体。指南说明每组只需一位组员提交，小组共享成绩；提交后核对文件名、显示状态和文件大小。
+
+### 数据大小的原文差异
+
+提交指南的必交目录清单写 `data/ ≤ 40 MB`，后文和最终检查清单使用 50 MB。两处口径不一致，40–50 MB 区间的处理需向老师确认。
+
+指南明确说明：`data/` 超过 50 MB 时，不放入 ZIP，在 README 提供下载链接，并附 `sample_data.csv`（原文要求 `<10M`），让老师能够离线跑通流程。
+
 ## 待补充的信息
 
-- 期末 Project 提交指南。
 - 具体任务或团队选题，以及需要进一步确认的算法范围。
-- 截止时间、提交命名、文件清单和打包细则。
+- 提交截止时间。
+- 提交指南中数据大小 40 MB 与 50 MB 的口径确认。
 
 当前仓库保存课程资料和要求，尚未加入项目实现或实验结果。上述运行命令是指南中的流程，待项目代码与环境文件齐备后使用。
 
