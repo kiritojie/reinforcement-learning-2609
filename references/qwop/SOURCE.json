@@ -1,9 +1,0 @@
-{
-  "repository": "https://github.com/LYiHub/QWOP_rl_training_public",
-  "commit": "a8b29747c03e297f115975f60b8ba11157a1634f",
-  "submodule_repository": "https://github.com/pybind/pybind11",
-  "submodule_commit": "d03662f0984f652b60e7ddce53d3868002275197",
-  "game_url": "https://run.lyihub.com/",
-  "date": "2026-12-04",
-  "status": "Upstream source snapshot only; Windows build/training not tested on this Mac."
-}
