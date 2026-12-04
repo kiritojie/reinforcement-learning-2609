@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "policy": "random_actions_interface_check",
+  "run_name": "obs80_handoff",
+  "source_commit": "a8b29747c03e297f115975f60b8ba11157a1634f",
+  "game_archive_sha256": "52bee1daf007c65a35c451989ed8ff9d75158665f8412539d565373b423bcc74",
+  "seed": 23,
+  "requested_episodes": 2,
+  "max_steps": 12,
+  "time_limit": 120.0,
+  "physics_reset_randomized": false,
+  "reward_configured": false,
+  "state_encoding": "classic80_sincos_v1",
+  "observation_size": 80,
+  "episodes": [
+    {
+      "episode": 1,
+      "action_seed": 23,
+      "steps": 12,
+      "distance": 0.30000001192092896,
+      "sim_time": 0.4000000059604645,
+      "episode_return": null,
+      "success": false,
+      "failed": false,
+      "terminated": false,
+      "truncated": true,
+      "completed": false,
+      "end_reason": "step_limit"
+    },
+    {
+      "episode": 2,
+      "action_seed": 24,
+      "steps": 12,
+      "distance": 0.30000001192092896,
+      "sim_time": 0.4000000059604645,
+      "episode_return": null,
+      "success": false,
+      "failed": false,
+      "terminated": false,
+      "truncated": true,
+      "completed": false,
+      "end_reason": "step_limit"
+    }
+  ]
+}
