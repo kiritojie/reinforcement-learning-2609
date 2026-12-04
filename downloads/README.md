@@ -5,7 +5,7 @@
 ## 使用
 
 1. Windows x64 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 [Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)。
-2. 在 final-project 打开 PowerShell，依次运行 `Start.cmd setup`、`Start.cmd check`。
+2. 在 final-project 打开 PowerShell，依次运行 `.\Start.cmd setup`、`.\Start.cmd check`。
 3. 按 [项目说明](../final-project/README.md) 跑最小流程，再看 [分工交接](../final-project/docs/HANDOFF.md)。
 
 包内包含团队入口、68 维/16 动作说明、数据格式、模型/日志/回放样例，以及单独保存的第三方源码与许可证。Python 3.10.22 由启动器独立安装；首次下载依赖需要联网。其他电脑须自行检查。
