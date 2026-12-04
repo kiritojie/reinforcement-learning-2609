@@ -1,0 +1,81 @@
+﻿index,name,body_slot,meaning,formula,unit,note
+0,body_0_relative_x,0,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+1,body_0_y,0,纵坐标,body.y/40,参考坐标/40,不是离地高度
+2,body_0_angle_sin,0,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+3,body_0_angle_cos,0,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+4,body_0_velocity_x,0,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+5,body_0_velocity_y,0,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+6,body_1_relative_x,1,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+7,body_1_y,1,纵坐标,body.y/40,参考坐标/40,不是离地高度
+8,body_1_angle_sin,1,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+9,body_1_angle_cos,1,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+10,body_1_velocity_x,1,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+11,body_1_velocity_y,1,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+12,body_2_relative_x,2,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+13,body_2_y,2,纵坐标,body.y/40,参考坐标/40,不是离地高度
+14,body_2_angle_sin,2,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+15,body_2_angle_cos,2,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+16,body_2_velocity_x,2,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+17,body_2_velocity_y,2,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+18,body_3_relative_x,3,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+19,body_3_y,3,纵坐标,body.y/40,参考坐标/40,不是离地高度
+20,body_3_angle_sin,3,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+21,body_3_angle_cos,3,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+22,body_3_velocity_x,3,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+23,body_3_velocity_y,3,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+24,body_4_relative_x,4,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+25,body_4_y,4,纵坐标,body.y/40,参考坐标/40,不是离地高度
+26,body_4_angle_sin,4,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+27,body_4_angle_cos,4,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+28,body_4_velocity_x,4,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+29,body_4_velocity_y,4,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+30,body_5_relative_x,5,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+31,body_5_y,5,纵坐标,body.y/40,参考坐标/40,不是离地高度
+32,body_5_angle_sin,5,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+33,body_5_angle_cos,5,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+34,body_5_velocity_x,5,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+35,body_5_velocity_y,5,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+36,body_6_relative_x,6,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+37,body_6_y,6,纵坐标,body.y/40,参考坐标/40,不是离地高度
+38,body_6_angle_sin,6,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+39,body_6_angle_cos,6,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+40,body_6_velocity_x,6,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+41,body_6_velocity_y,6,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+42,body_7_relative_x,7,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+43,body_7_y,7,纵坐标,body.y/40,参考坐标/40,不是离地高度
+44,body_7_angle_sin,7,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+45,body_7_angle_cos,7,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+46,body_7_velocity_x,7,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+47,body_7_velocity_y,7,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+48,body_8_relative_x,8,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+49,body_8_y,8,纵坐标,body.y/40,参考坐标/40,不是离地高度
+50,body_8_angle_sin,8,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+51,body_8_angle_cos,8,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+52,body_8_velocity_x,8,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+53,body_8_velocity_y,8,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+54,body_9_relative_x,9,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+55,body_9_y,9,纵坐标,body.y/40,参考坐标/40,不是离地高度
+56,body_9_angle_sin,9,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+57,body_9_angle_cos,9,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+58,body_9_velocity_x,9,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+59,body_9_velocity_y,9,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+60,body_10_relative_x,10,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+61,body_10_y,10,纵坐标,body.y/40,参考坐标/40,不是离地高度
+62,body_10_angle_sin,10,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+63,body_10_angle_cos,10,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+64,body_10_velocity_x,10,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+65,body_10_velocity_y,10,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+66,body_11_relative_x,11,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+67,body_11_y,11,纵坐标,body.y/40,参考坐标/40,不是离地高度
+68,body_11_angle_sin,11,角度正弦,sin(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+69,body_11_angle_cos,11,角度余弦,cos(radians(body.angle_degrees)),无量纲,不保留累计旋转圈数
+70,body_11_velocity_x,11,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+71,body_11_velocity_y,11,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+72,score,,游戏报告的经典赛道距离,frame.score,赛道米,不直接据此判成功
+73,sim_time,,游戏比赛时间,frame.sim_time,秒,不按物理步长推算
+74,hurdle_dx,,障碍相对视图目标位置,(hurdle_location-view_target_x)/40,参考坐标/40,非赛道米
+75,finish_dx,,经典终点/沙坑相对位置,(100*400-view_target_x)/40,参考坐标/40,100 米位置不等于成功事件
+76,failed,,失败标记,float(frame.failed),0/1,不推断全部失败都属于摔倒
+77,jumped,,起跳标记,float(frame.jumped),0/1,原始游戏事件
+78,left_foot_grounded,,左脚接地,float(frame.left_foot_grounded),0/1,原始游戏事件
+79,right_foot_grounded,,右脚接地,float(frame.right_foot_grounded),0/1,原始游戏事件

@@ -1,0 +1,69 @@
+﻿index,name,body_slot,meaning,formula,unit,note
+0,body_0_relative_x,0,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+1,body_0_y,0,纵坐标,body.y/40,参考坐标/40,不是离地高度
+2,body_0_angle_rad,0,角度,radians(body.angle_degrees),rad,不折回固定区间
+3,body_0_velocity_x,0,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+4,body_0_velocity_y,0,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+5,body_1_relative_x,1,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+6,body_1_y,1,纵坐标,body.y/40,参考坐标/40,不是离地高度
+7,body_1_angle_rad,1,角度,radians(body.angle_degrees),rad,不折回固定区间
+8,body_1_velocity_x,1,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+9,body_1_velocity_y,1,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+10,body_2_relative_x,2,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+11,body_2_y,2,纵坐标,body.y/40,参考坐标/40,不是离地高度
+12,body_2_angle_rad,2,角度,radians(body.angle_degrees),rad,不折回固定区间
+13,body_2_velocity_x,2,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+14,body_2_velocity_y,2,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+15,body_3_relative_x,3,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+16,body_3_y,3,纵坐标,body.y/40,参考坐标/40,不是离地高度
+17,body_3_angle_rad,3,角度,radians(body.angle_degrees),rad,不折回固定区间
+18,body_3_velocity_x,3,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+19,body_3_velocity_y,3,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+20,body_4_relative_x,4,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+21,body_4_y,4,纵坐标,body.y/40,参考坐标/40,不是离地高度
+22,body_4_angle_rad,4,角度,radians(body.angle_degrees),rad,不折回固定区间
+23,body_4_velocity_x,4,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+24,body_4_velocity_y,4,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+25,body_5_relative_x,5,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+26,body_5_y,5,纵坐标,body.y/40,参考坐标/40,不是离地高度
+27,body_5_angle_rad,5,角度,radians(body.angle_degrees),rad,不折回固定区间
+28,body_5_velocity_x,5,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+29,body_5_velocity_y,5,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+30,body_6_relative_x,6,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+31,body_6_y,6,纵坐标,body.y/40,参考坐标/40,不是离地高度
+32,body_6_angle_rad,6,角度,radians(body.angle_degrees),rad,不折回固定区间
+33,body_6_velocity_x,6,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+34,body_6_velocity_y,6,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+35,body_7_relative_x,7,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+36,body_7_y,7,纵坐标,body.y/40,参考坐标/40,不是离地高度
+37,body_7_angle_rad,7,角度,radians(body.angle_degrees),rad,不折回固定区间
+38,body_7_velocity_x,7,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+39,body_7_velocity_y,7,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+40,body_8_relative_x,8,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+41,body_8_y,8,纵坐标,body.y/40,参考坐标/40,不是离地高度
+42,body_8_angle_rad,8,角度,radians(body.angle_degrees),rad,不折回固定区间
+43,body_8_velocity_x,8,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+44,body_8_velocity_y,8,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+45,body_9_relative_x,9,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+46,body_9_y,9,纵坐标,body.y/40,参考坐标/40,不是离地高度
+47,body_9_angle_rad,9,角度,radians(body.angle_degrees),rad,不折回固定区间
+48,body_9_velocity_x,9,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+49,body_9_velocity_y,9,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+50,body_10_relative_x,10,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+51,body_10_y,10,纵坐标,body.y/40,参考坐标/40,不是离地高度
+52,body_10_angle_rad,10,角度,radians(body.angle_degrees),rad,不折回固定区间
+53,body_10_velocity_x,10,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+54,body_10_velocity_y,10,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+55,body_11_relative_x,11,相对横坐标,(body.x-view_target_x)/40,参考坐标/40,不是赛道米
+56,body_11_y,11,纵坐标,body.y/40,参考坐标/40,不是离地高度
+57,body_11_angle_rad,11,角度,radians(body.angle_degrees),rad,不折回固定区间
+58,body_11_velocity_x,11,横向速度,body.velocity_x,原始接口单位,未声明为 m/s
+59,body_11_velocity_y,11,纵向速度,body.velocity_y,原始接口单位,未声明为 m/s
+60,score,,游戏报告的经典赛道距离,frame.score,赛道米,不直接据此判成功
+61,sim_time,,游戏比赛时间,frame.sim_time,秒,不按物理步长推算
+62,hurdle_dx,,障碍相对视图目标位置,(hurdle_location-view_target_x)/40,参考坐标/40,非赛道米
+63,finish_dx,,经典终点/沙坑相对位置,(100*400-view_target_x)/40,参考坐标/40,100 米位置不等于成功事件
+64,failed,,失败标记,float(frame.failed),0/1,不推断全部失败都属于摔倒
+65,jumped,,起跳标记,float(frame.jumped),0/1,原始游戏事件
+66,left_foot_grounded,,左脚接地,float(frame.left_foot_grounded),0/1,原始游戏事件
+67,right_foot_grounded,,右脚接地,float(frame.right_foot_grounded),0/1,原始游戏事件
