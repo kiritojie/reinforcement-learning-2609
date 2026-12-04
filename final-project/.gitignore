@@ -1,0 +1,6 @@
+.venv/
+.uv-cache/
+.tools/
+.runtime/
+__pycache__/
+output/
