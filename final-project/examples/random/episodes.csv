@@ -1,4 +1,0 @@
-﻿episode,action_seed,steps,distance,sim_time,episode_return,success,failed,terminated,truncated,completed,end_reason
-1,1,68,1.100000023841858,2.2666666507720947,-9.199999809265137,False,True,True,False,True,failed
-2,2,55,1.0,1.8333333730697632,-9.300000190734863,False,True,True,False,True,failed
-3,3,71,0.8999999761581421,2.366666555404663,-9.399999797344208,False,True,True,False,True,failed

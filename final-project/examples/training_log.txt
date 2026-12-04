@@ -1,8 +1,0 @@
-update=1/5 absolute_update=1 steps=256 episodes=0 policy_loss=0.0912 value_loss=0.0024 entropy=2.7331 kl=0.00247 clipfrac=0.000
-update=2/5 absolute_update=2 steps=512 episodes=3 policy_loss=-0.0322 value_loss=3.8309 entropy=2.7397 kl=0.00080 clipfrac=0.000 final_distance_mean=1.433 episode_return_mean=-8.867
-update=3/5 absolute_update=3 steps=768 episodes=1 policy_loss=-0.0974 value_loss=0.9057 entropy=2.7456 kl=0.00264 clipfrac=0.000 final_distance_mean=1.100 episode_return_mean=-9.200
-update=4/5 absolute_update=4 steps=1024 episodes=1 policy_loss=-0.0679 value_loss=0.9978 entropy=2.7456 kl=0.00199 clipfrac=0.000 final_distance_mean=-0.200 episode_return_mean=-10.000
-update=5/5 absolute_update=5 steps=1280 episodes=2 policy_loss=0.1433 value_loss=3.1319 entropy=2.7389 kl=0.00244 clipfrac=0.000 final_distance_mean=1.200 episode_return_mean=-9.100
-saved_checkpoint=<LOCAL_WORKSPACE>\work\reinforcement-learning-2609\references\qwop\upstream\..\windows-uv\output\checkpoints\validation_smoke.pt
-logdir=<LOCAL_WORKSPACE>\work\reinforcement-learning-2609\references\qwop\upstream\..\windows-uv\output\runs\validation_smoke
-tensorboard_logdir=<LOCAL_WORKSPACE>\work\reinforcement-learning-2609\references\qwop\upstream\..\windows-uv\output\runs\validation_smoke
