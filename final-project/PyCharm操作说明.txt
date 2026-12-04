@@ -1,0 +1,27 @@
+PyCharm 操作：共用接口，切换 68/80 维
+
+本机项目：F:\强化学习
+解释器：F:\强化学习\.venv\Scripts\python.exe
+Python 3.12.4、NumPy 2.2.6、PyTorch 2.14.1+cpu，依赖由 uv.lock 固定。
+
+在 PyCharm 打开 main.py，右键运行，无参数时默认检查 68 维。
+运行配置填 check --state-dim 80，可检查 80 维；本机也提供“80维接口检查”配置。
+两种模式只有状态编码不同，游戏、动作、奖励接入、结束规则都共用。
+
+终端命令（在项目根目录执行）：
+uv run --locked python main.py check --state-dim 68
+uv run --locked python main.py check --state-dim 80
+uv run --locked python main.py random --state-dim 68 --episodes 3 --seed 0 --run-name demo68
+uv run --locked python main.py random --state-dim 80 --episodes 3 --seed 0 --run-name demo80
+
+也可运行 .\Start.cmd check --state-dim 80，启动器会定位 uv。
+其他电脑先 uv sync --locked，再选该项目的 .venv/Scripts/python.exe。
+只用 uv 管理依赖，不在 PyCharm 点 pip 安装。缺少 pip 打包工具提示不影响运行。
+
+随机检查的输出为 output/random/<run-name>/episodes.json 和 episodes.csv。
+每次换新 run-name，避免覆盖旧记录；结果含 state_encoding 和 observation_size。
+这只是接口检查，不是 DQN 成绩。奖励未接入，episode_return 为 null/空白。
+游戏 DLL 不会弹出图形窗口；回放与 Demo 由 5 号后续完成。
+
+先阅读：接口交接.txt、68与80维状态说明.txt、docs 下两份字段 CSV。
+仓库同步由负责人确认后进行；日常开发不自动提交。本版按负责人要求发布。

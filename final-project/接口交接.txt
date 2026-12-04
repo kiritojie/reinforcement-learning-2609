@@ -1,0 +1,88 @@
+1 号接口交接：68 维基线 + 80 维角度编码对照
+日期：2026-12-04。本版按负责人确认的内容同步仓库，后续修改仍需确认再发布。
+
+一、整体分工
+1 号：游戏接入、状态编码与切换、回合和奖励接入、基础检查与交接，后续合并模块。
+2 号：Q 网络、经验回放、目标网络、探索、DQN 训练、模型保存加载。
+3 号：基础/改进奖励函数、公式、计算验证和切换。
+4 号：实验预算、训练种子、实验组织、绘图、数据分析与报告整合。
+5 号：模型评估、失败案例、回放和 Demo，PPT 整合。
+每人负责自己的代码、报告与 PPT 内容。当前没有代写 2..5 号的核心模块。
+
+二、共用接口
+from environment import RunningEnv
+from project_setup import prepare_game
+from state_encoder import get_state_encoder
+
+# 只把这个参数从 68 改为 80；reward_fn 传 3 号提供的函数。
+env = RunningEnv(prepare_game(), encode_state=get_state_encoder(68), reward_fn=3号的函数)
+try:
+    env.check_training_ready()
+    state, info = env.reset()
+    input_dim = state.shape[0]
+    next_state, reward, terminated, truncated, info = env.step(action)
+finally:
+    env.close()
+
+上面是接入示意，不包含任何网络、训练算法或奖励公式。
+环境默认使用 68 维；传 encode_state=None 才返回原始字典，供底层检查。
+返回 state 为 float32，长度为 68/80；action 当前是 0..15 的游戏按键掩码。
+info 含 state_encoding、observation_size、原始 raw_frame 以及结束信息。
+reward_fn 缺失时 reward=None，check_training_ready() 会拒绝训练，不用假 0 补齐。
+这是普通 Python 类，采用 reset/step 返回约定，不宣称已完整继承 Gymnasium.Env。
+
+三、给 2 号的网络与模型要求
+本组使用 DQN 的 Q 网络，输出 16 个动作价值，不是 ActorCritic 或策略概率网络。
+只需一份网络定义，输入长度读取 state.shape[0]，隐藏层和输出规则共用。
+但 68/80 要分别创建、训练和保存模型，不能直接交换第一层权重。
+建议模型文件配置明确保存 state_dim、state_encoding、action_dim、网络配置和种子。
+编码 ID 分别是 classic68_v1、classic80_sincos_v1。
+加载时由 2、5 号核对配置、实际向量长度与权重形状；缺少元数据时不能悄悄默认 68。
+本版没有实现检查点保存/加载，这属于 2、5 号的工作。
+
+四、给 3 号的奖励接口（两种模式完全相同）
+compute_reward(previous_frame, action, next_frame, info) -> 一个有限实数
+previous_frame 和 next_frame 是动作前后的原始游戏字典，不是 68/80 维向量。
+每帧有 bodies、score、sim_time、failed、jumped、接地和落地等原始字段。
+info 含 terminated、truncated、success、failed、steps、end_reason。
+不要依赖状态向量下标，换编码时奖励就无需改写。
+回调接收独立数据副本，不能改掉环境保存的数据。
+优先使用前后两帧就能计算的函数；有内部历史的奖励须与 1、2 号明确每局重置办法。
+
+五、结束与随机性
+classic_100m：terminated 为 failed 或 jump_landed。
+默认 sim_time 达到 120 秒，truncated=True。
+成功为 jump_landed 且未失败、未达到时间上限；不能用距离 >=100 替代。
+自然终止和时间截断可同时为 True；两个标记都保留。
+外部 max_steps 提前停止记 step_limit、completed=False，不计成功或自然失败。
+不自动 reset，结束后继续 step 会报错；经验回放必须保留本局最后 next_state。
+DQN 对终止/截断的 bootstrap 和回放存储由 2 号实现，不能混入下一局状态。
+物理接口没有随机初始状态种子，固定 seed 只控制动作采样或训练随机性。
+
+六、给 4、5 号的记录与对照要求
+check/random 用 --state-dim 68 或 80 切换。
+JSON schema_version=2，外层含 state_encoding、observation_size、run_name、来源版本/哈希、
+seed、requested_episodes、max_steps、time_limit 和 physics_reset_randomized=False。
+逐局 CSV/JSON：episode、action_seed、steps、distance、sim_time、episode_return、
+success、failed、terminated、truncated、completed、end_reason。
+奖励未接入时回报为 null/空白。随机检查样例不作为模型成绩，每次换新 run_name。
+68/80 对照保持奖励、动作频率、隐藏层、预算、探索规则、训练种子和评估策略一致。
+输入层大小必然不同，要如实记录；不同时改奖励后把全部差异归因于状态编码。
+不同奖励的总回报不能直接比；距离、失败率、成功率按统一口径统计。
+实际模型训练、正式实验和评估由对应成员完成，本版只验证接口和编码。
+
+七、运行基础与来源
+Windows x64，Python 3.12.4；uv.lock 固定 NumPy 2.2.6 和 PyTorch 2.14.1+cpu 等依赖。
+project_setup.prepare_game() 校验完整原始档案，只准备 DLL 和许可证。
+正式运行不导入原项目环境包装、训练扩展、PPO、网络、奖励或回放导出。
+原始完整档案在 references/qwop/upstream-snapshot.zip，许可和来源保留。
+游戏/ABI：LYiHub/QWOP_rl_training_public，版本 a8b29747c03e297f115975f60b8ba11157a1634f。
+协议与事件参考 src/physics_backend_api.h、docs/physics-backend-abi.md、course_rules.cpp。
+68 维布局与缩放参考 training_env.cpp；80 维只增加周期角度表示，不称为原创算法。
+字段的单位说明见 68与80维状态说明.txt，未知速度单位不自行标 m/s。
+game_connection.py 只负责原始字段，68/80 转换只在 state_encoder.py，奖励独立。
+
+八、已完成与尚待协作
+已完成本机环境、游戏连接、两种编码和切换、事件处理、奖励接入、记录与说明。
+编码对应关系、16 个动作、数据副本、输入输出格式和异常处理均有检查。
+pre、队友模型/奖励/评估，以及模块到齐后的整体联调、另一台真实电脑验收仍待完成。
