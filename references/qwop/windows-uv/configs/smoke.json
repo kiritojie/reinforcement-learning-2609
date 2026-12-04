@@ -1,0 +1,29 @@
+{
+  "num_envs": 4,
+  "num_threads": 2,
+  "rollout_steps": 64,
+  "updates": 5,
+  "epochs": 2,
+  "minibatches": 4,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_coef": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "learning_rate": 0.0003,
+  "seed": 1,
+  "resume_from": null,
+  "reset_optimizer_on_resume": false,
+  "game_mode": "classic_100m",
+  "reward_profile": "classic_100m",
+  "run_name": "smoke",
+  "run_dir": "../windows-uv/output/runs",
+  "checkpoint": "../windows-uv/output/checkpoints/smoke.pt",
+  "save_interval": 0,
+  "hidden_sizes": [
+    64,
+    64
+  ],
+  "frame_stack": 1,
+  "rnd_beta": 0.0
+}

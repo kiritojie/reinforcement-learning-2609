@@ -1,0 +1,12 @@
+[project]
+name = "qwop-course-handoff"
+version = "0.1.0"
+description = "Course handoff environment for the unmodified LYiHub QWOP training snapshot"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "gymnasium>=0.29,<2",
+  "numpy>=1.24,<3",
+  "tensorboard>=2.14,<3",
+  "torch>=2.1,<3",
+  "cmake>=3.20,<4",
+]
