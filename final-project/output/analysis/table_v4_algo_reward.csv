@@ -1,0 +1,11 @@
+budget_frames,reward_mode,double_dqn,algo,seeds,n,mean_best_distance,std_best_distance,mean_final_distance,std_final_distance,any_best_success,runs
+500000,baseline,False,Vanilla DQN,"1,2,3",3,39.2,10.133,20.867,26.018,False,dqn_v4_vanilla_baseline_ar8_500k_seed1;dqn_v4_vanilla_baseline_ar8_500k_seed2;dqn_v4_vanilla_baseline_ar8_500k_seed3
+500000,baseline,True,Double DQN,"1,2,3",3,37.067,4.4,23.767,15.751,False,dqn_v4_ddqn_baseline_ar8_500k_seed1;dqn_v4_ddqn_baseline_ar8_500k_seed2;dqn_v4_ddqn_baseline_ar8_500k_seed3
+500000,v3a_f10,False,Vanilla DQN,"1,2,3",3,42.1,9.873,19.8,17.766,False,dqn_v4_vanilla_v3af10_ar8_500k_seed1;dqn_v4_vanilla_v3af10_ar8_500k_seed2;dqn_v4_vanilla_v3af10_ar8_500k_seed3
+500000,v3a_f10,True,Double DQN,"1,2,3",3,44.033,9.704,28.0,18.713,False,dqn_v4_ddqn_v3af10_ar8_500k_seed1;dqn_v4_ddqn_v3af10_ar8_500k_seed2;dqn_v4_ddqn_v3af10_ar8_500k_seed3
+1000000,v3a_f10,False,Vanilla DQN,"1,2,3",3,55.133,9.985,32.2,16.825,False,dqn_v4_vanilla_v3af10_ar8_1m_seed1;dqn_v4_vanilla_v3af10_ar8_1m_seed2;dqn_v4_vanilla_v3af10_ar8_1m_seed3
+1000000,v3a_f10,True,Double DQN,"1,2,3",3,53.733,7.032,16.3,1.735,False,dqn_v4_ddqn_v3af10_ar8_1m_seed1;dqn_v4_ddqn_v3af10_ar8_1m_seed2;dqn_v4_ddqn_v3af10_ar8_1m_seed3
+2000000,baseline,False,Vanilla DQN,"1,2,3",3,55.033,1.193,27.2,25.239,False,dqn_v4_vanilla_baseline_ar8_2m_seed1;dqn_v4_vanilla_baseline_ar8_2m_seed2;dqn_v4_vanilla_baseline_ar8_2m_seed3
+2000000,baseline,True,Double DQN,"1,2,3",3,53.1,5.631,21.467,17.294,False,dqn_v4_ddqn_baseline_ar8_2m_seed1;dqn_v4_ddqn_baseline_ar8_2m_seed2;dqn_v4_ddqn_baseline_ar8_2m_seed3
+2000000,v3a_f10,False,Vanilla DQN,"1,2,3",3,67.067,6.7,27.3,9.632,False,dqn_v4_vanilla_v3af10_ar8_2m_seed1;dqn_v4_vanilla_v3af10_ar8_2m_seed2;dqn_v4_vanilla_v3af10_ar8_2m_seed3
+2000000,v3a_f10,True,Double DQN,"1,2,3",3,57.3,11.094,15.1,6.71,False,dqn_v4_ddqn_v3af10_ar8_2m_seed1;dqn_v4_ddqn_v3af10_ar8_2m_seed2;dqn_v4_ddqn_v3af10_ar8_2m_seed3

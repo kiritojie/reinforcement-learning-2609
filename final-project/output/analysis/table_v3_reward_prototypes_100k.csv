@@ -1,0 +1,7 @@
+comparison,reward_label,budget_frames,action_repeat,metric_source,seeds,n,mean_best_distance,std_best_distance,runs
+v3_ar8_100k_reward_prototypes,baseline,100000,8,experiment_index_best_distance,"1,2,3",3,20.533,8.4,dqn_v3_baseline_ar8_100k_seed1;dqn_v3_baseline_ar8_100k_seed2;dqn_v3_baseline_ar8_100k_seed3
+v3_ar8_100k_reward_prototypes,gait_v3_proto,100000,8,experiment_index_best_distance,"1,2,3",3,19.867,4.368,dqn_v3_gait_v3_ar8_100k_seed1;dqn_v3_gait_v3_ar8_100k_seed2;dqn_v3_gait_v3_ar8_100k_seed3
+v3_ar8_100k_reward_prototypes,no_posture_proto,100000,8,experiment_index_best_distance,"1,2,3",3,17.133,2.759,dqn_v3_no_posture_ar8_100k_seed1;dqn_v3_no_posture_ar8_100k_seed2;dqn_v3_no_posture_ar8_100k_seed3
+v3_ar8_100k_reward_prototypes,v3a_f10_proto,100000,8,experiment_index_best_distance,"1,2,3",3,21.567,2.868,dqn_v3_v3a_f10_ar8_100k_seed1;dqn_v3_v3a_f10_ar8_100k_seed2;dqn_v3_v3a_f10_ar8_100k_seed3
+v3_ar8_100k_reward_prototypes,v3a_proto,100000,8,experiment_index_best_distance,"1,2,3",3,23.667,4.605,dqn_v3_v3a_ar8_100k_seed1;dqn_v3_v3a_ar8_100k_seed2;dqn_v3_v3a_ar8_100k_seed3
+v3_ar8_100k_reward_prototypes,v3b_f10_proto,100000,8,experiment_index_best_distance,"1,2,3",3,18.733,6.742,dqn_v3_v3b_f10_ar8_100k_seed1;dqn_v3_v3b_f10_ar8_100k_seed2;dqn_v3_v3b_f10_ar8_100k_seed3

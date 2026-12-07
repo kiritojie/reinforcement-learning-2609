@@ -31,5 +31,12 @@ __pycache__/
 /output/v13_warm_start_logs_20261207_170604_175/*
 !/output/v13_warm_start_logs_20261207_170604_175/*.log
 
+!/output/analysis/
+/output/analysis/*
+!/output/analysis/*.png
+!/output/analysis/*.csv
+!/output/analysis/*.md
+!/output/analysis/*.json
+
 /replays/*.bin
 !/replays/seed[1-7]_success.bin

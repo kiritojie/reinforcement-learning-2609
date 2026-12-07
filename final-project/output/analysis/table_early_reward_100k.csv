@@ -1,0 +1,3 @@
+comparison,reward_mode,budget_frames,state_dim,metric_source,note,seeds,n,mean_best_distance,std_best_distance,runs
+early_baseline_vs_improved_100k,baseline,100000,68,metrics_csv_max_train_distance,No evaluation.csv for these early runs; using max training-episode distance.,"1,2,3",3,22.7,1.562,baseline68_100k_seed1;baseline68_100k_seed2;baseline68_100k_seed3
+early_baseline_vs_improved_100k,improved,100000,68,metrics_csv_max_train_distance,No evaluation.csv for these early runs; using max training-episode distance.,"1,2,3",3,22.4,1.179,improved68_100k_seed1;improved68_100k_seed2;improved68_100k_seed3

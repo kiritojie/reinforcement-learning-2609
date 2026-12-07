@@ -63,7 +63,19 @@ improved_reward_fn = get_reward_function("improved")
 
 最终交付的七份 `best_model.pt` 均在 Windows DLL 上验证通关，对应的七个 `.bin` 也已通过本地复播。训练预算结束时，七个实验的最终评估均未通关。演示首选 Seed 4 或 Seed 6，Mac 和 Windows 均可通过浏览器播放。
 
-[复现、模型下载与播放](docs/DELIVERY.md) · [模型和校验值](docs/success_models.csv) · [V1–V16 实验档案](docs/EXPERIMENTS.md)
+[复现、模型下载与播放](docs/DELIVERY.md) · [实验分析协议](docs/ANALYSIS_PROTOCOL.md) · [整合报告](docs/REPORT.md)
+
+### 实验分析（离线，无需 DLL）
+
+在 `final-project/` 用已有 CSV/JSON 重绘对照表与学习曲线：
+
+```bash
+python3 analyze_experiments.py
+```
+
+产出写入 `output/analysis/`。本命令不训练、不连接游戏。Mac 需已安装 numpy 与 matplotlib；Windows 训练机可用 `uv add matplotlib` 后 `uv run python analyze_experiments.py`（禁止 `pip install` 安装项目依赖）。
+
+[模型和校验值](docs/success_models.csv) · [V1–V16 实验档案](docs/EXPERIMENTS.md)
 
 从 `final-project` 运行以下 PowerShell 命令。正式训练使用新的 `--run-name`，原实验可直接用 `check-model` 复播。
 

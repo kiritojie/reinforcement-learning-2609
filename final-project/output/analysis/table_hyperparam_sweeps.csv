@@ -1,0 +1,13 @@
+experiment_version,factor,level,budget_frames,reward_mode,seeds,n,mean_best_distance,std_best_distance,n_best_success,runs
+V5,learning_rate_schedule,lrdecay030,1000000,v3a_f10,"1,2,3",3,50.767,4.771,0,dqn_v5_lrdecay030_v3af10_ar8_1m_seed1;dqn_v5_lrdecay030_v3af10_ar8_1m_seed2;dqn_v5_lrdecay030_v3af10_ar8_1m_seed3
+V5,learning_rate_schedule,lrdecay100,1000000,v3a_f10,"1,2,3",3,49.333,12.851,0,dqn_v5_lrdecay100_v3af10_ar8_1m_seed1;dqn_v5_lrdecay100_v3af10_ar8_1m_seed2;dqn_v5_lrdecay100_v3af10_ar8_1m_seed3
+V6,epsilon_end,0.005,1000000,v3a_f10,"1,2,3",3,50.233,6.414,0,dqn_v6_eps005_v3af10_ar8_1m_seed1;dqn_v6_eps005_v3af10_ar8_1m_seed2;dqn_v6_eps005_v3af10_ar8_1m_seed3
+V6,epsilon_end,0.020,1000000,v3a_f10,"1,2,3",3,55.033,7.805,0,dqn_v6_eps020_v3af10_ar8_1m_seed1;dqn_v6_eps020_v3af10_ar8_1m_seed2;dqn_v6_eps020_v3af10_ar8_1m_seed3
+V7,epsilon_decay_end,250000,1000000,v3a_f10,"1,2,3",3,75.867,3.215,0,dqn_v7_early250k_v3af10_ar8_1m_seed1;dqn_v7_early250k_v3af10_ar8_1m_seed2;dqn_v7_early250k_v3af10_ar8_1m_seed3
+V7,epsilon_decay_end,500000,1000000,v3a_f10,"1,2,3",3,76.7,9.853,0,dqn_v7_early500k_v3af10_ar8_1m_seed1;dqn_v7_early500k_v3af10_ar8_1m_seed2;dqn_v7_early500k_v3af10_ar8_1m_seed3
+V9,target_interval,1000,1000000,v3a_f10,"1,2,3",3,63.167,9.938,0,dqn_v9_target1000_early500k_v3af10_ar8_1m_seed1;dqn_v9_target1000_early500k_v3af10_ar8_1m_seed2;dqn_v9_target1000_early500k_v3af10_ar8_1m_seed3
+V9,target_interval,2000,1000000,v3a_f10,"1,2,3",3,68.133,6.726,0,dqn_v9_target2000_early500k_v3af10_ar8_1m_seed1;dqn_v9_target2000_early500k_v3af10_ar8_1m_seed2;dqn_v9_target2000_early500k_v3af10_ar8_1m_seed3
+V10,replay_capacity,100000,1000000,v3a_f10,"1,2,3",3,77.467,8.979,0,dqn_v10_replay100k_early500k_v3af10_ar8_1m_seed1;dqn_v10_replay100k_early500k_v3af10_ar8_1m_seed2;dqn_v10_replay100k_early500k_v3af10_ar8_1m_seed3
+V10,replay_capacity,25000,1000000,v3a_f10,"1,2,3",3,69.367,3.113,0,dqn_v10_replay25k_early500k_v3af10_ar8_1m_seed1;dqn_v10_replay25k_early500k_v3af10_ar8_1m_seed2;dqn_v10_replay25k_early500k_v3af10_ar8_1m_seed3
+V11,replay_capacity,100000,1500000,v3a_f10,"1,2,3",3,93.8,7.79,1,dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed1;dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed2;dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed3
+V11,replay_capacity,50000,1500000,v3a_f10,"1,2,3",3,83.267,14.361,0,dqn_v11_replay50k_early500k_v3af10_ar8_1500k_seed1;dqn_v11_replay50k_early500k_v3af10_ar8_1500k_seed2;dqn_v11_replay50k_early500k_v3af10_ar8_1500k_seed3

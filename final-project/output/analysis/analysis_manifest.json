@@ -1,0 +1,10 @@
+{
+  "font": "Songti SC",
+  "n_index_runs": 176,
+  "n_success_models": 7,
+  "output_dir": "output/analysis",
+  "source_index": "docs/experiment_index.csv",
+  "source_success": "docs/success_models.csv",
+  "retrained": false,
+  "used_game_dll": false
+}

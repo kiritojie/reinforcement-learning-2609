@@ -38,3 +38,7 @@ V11/V12 的 Seed 3 配置记录 `warmup_steps=1000`，第 1,000 帧即可更新�
 ### 成功检查点与预算终点
 
 Seed 1–7 均有经本地独立验证的成功检查点，训练预算涵盖 150 万至 300 万帧。七个被选实验的预算末尾评估均失败，最终 `model.pt` 对应的策略出现退化。证据支持这七个已记录 Seed 的成功检查点，复现新 Seed 仍受训练配置和预算影响。原始最佳评估、预算末尾评估及对应文件校验值见 [成功模型清单](success_models.csv)。
+
+## 分析复现
+
+固定预算/种子与对照约定见 [ANALYSIS_PROTOCOL.md](ANALYSIS_PROTOCOL.md)。表格与曲线由仓库根下 `analyze_experiments.py` 离线重绘到 `output/analysis/`，不调用游戏 DLL。整合报告见 [REPORT.md](REPORT.md)。

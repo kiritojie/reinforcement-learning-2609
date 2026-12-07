@@ -18,3 +18,5 @@ Windows x64、Python 3.12.4，使用 uv 管理环境。本机 PyCharm 工作目�
 正式入口不导入原项目 Python 包装、PPO、网络、奖励或回放导出。
 游戏原始完整档案和许可保留在 final-project/references/qwop，供游戏运行和查阅来源。
 旧 PPO 工程、旧模型、旧启动包和旧编译接口不再作为当前仓库内容保留。
+
+更新提示（2026-12-07）：`final-project/` 已包含奖励、DQN 训练档案、通关检查点与 4 号离线实验分析/整合报告，见 [final-project/docs/REPORT.md](final-project/docs/REPORT.md)。根 README 旧文仍保留 2026-12-04 接口交付说明。

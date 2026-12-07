@@ -1,0 +1,8 @@
+seed,run,budget_frames,best_training_frame,distance_m,sim_time_s,physics_frames,decisions,budget_end_success,budget_end_distance_m,delivery_model,replay
+1,dqn_v15_resume_2500k_seed1,2500000,2050000,100.30000305175781,74.13333129882812,2224,278,False,55.0,models/seed1/best_model.pt,replays/seed1_success.bin
+2,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed2,2000000,960000,100.19999694824219,117.86666870117188,3536,442,False,15.5,models/seed2/best_model.pt,replays/seed2_success.bin
+3,dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed3,1500000,1390000,100.5999984741211,86.4000015258789,2592,324,False,68.69999694824219,output/dqn/dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed3/best_model.pt,replays/seed3_success.bin
+4,dqn_v16_resume_3m_seed4,3000000,2910000,100.5,70.30000305175781,2109,264,False,23.200000762939453,models/seed4/best_model.pt,replays/seed4_success.bin
+5,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed5,2000000,1940000,100.80000305175781,76.5,2295,287,False,55.70000076293945,models/seed5/best_model.pt,replays/seed5_success.bin
+6,dqn_v15_resume_2500k_seed6,2500000,2230000,101.0999984741211,70.43333435058594,2113,265,False,21.200000762939453,models/seed6/best_model.pt,replays/seed6_success.bin
+7,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed7,2000000,1990000,100.19999694824219,83.63333129882812,2509,314,False,13.5,models/seed7/best_model.pt,replays/seed7_success.bin
