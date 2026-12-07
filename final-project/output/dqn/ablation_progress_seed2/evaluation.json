@@ -1,0 +1,1 @@
+﻿{"run_name": "ablation_progress_seed2", "state_encoding": "classic68_v1", "reward_mode": "improved", "training_steps": 100000, "steps": 43, "distance": 0.699999988079071, "sim_time": 1.4333332777023315, "episode_return": -1.7218829345703124, "success": false, "end_reason": "failed"}

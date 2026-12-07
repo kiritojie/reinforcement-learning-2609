@@ -1,0 +1,51 @@
+{
+  "run_name": "dqn_v13_warm500k_seed2_20261207_170604_175",
+  "action_repeat": 8,
+  "environment_steps": 500000,
+  "double_dqn": false,
+  "n_step": 1,
+  "grad_clip_norm": null,
+  "agent_decisions": 62889,
+  "optimizer_updates": 112500,
+  "completed_episodes": 912,
+  "seconds": 215.76,
+  "best_evaluation": {
+    "environment_steps": 0,
+    "training_agent_decisions": 0,
+    "optimizer_updates": 0,
+    "steps": 2195,
+    "distance": 86.69999694824219,
+    "sim_time": 73.16666412353516,
+    "episode_return": 419.7135482025117,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 275,
+    "is_best_so_far": true
+  },
+  "final_evaluation": {
+    "environment_steps": 500000,
+    "training_agent_decisions": 62889,
+    "optimizer_updates": 112500,
+    "steps": 1331,
+    "distance": 63.29999923706055,
+    "sim_time": 44.36666488647461,
+    "episode_return": 304.03296909332244,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 167,
+    "is_best_so_far": false
+  },
+  "initial_evaluation": {
+    "environment_steps": 0,
+    "training_agent_decisions": 0,
+    "optimizer_updates": 0,
+    "steps": 2195,
+    "distance": 86.69999694824219,
+    "sim_time": 73.16666412353516,
+    "episode_return": 419.7135482025117,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 275,
+    "is_best_so_far": true
+  }
+}

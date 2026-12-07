@@ -1,0 +1,1 @@
+﻿{"run_name": "ablation_no_time_seed2", "state_encoding": "classic68_v1", "reward_mode": "improved", "training_steps": 100000, "steps": 48, "distance": 0.4000000059604645, "sim_time": 1.600000023841858, "episode_return": -2.0713944188350655, "success": false, "end_reason": "failed"}

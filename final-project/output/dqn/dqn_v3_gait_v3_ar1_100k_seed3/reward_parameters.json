@@ -1,0 +1,5 @@
+﻿{
+    "code":  "import reward; reward.PROGRESS_WEIGHT=5.0; reward.GAIT_PENALTY=0.5; reward.LEG_MOTION_REF=1.0; reward.TIME_WEIGHT=0.01; reward.improved_reward=reward.gait_reward_v3; import train_dqn; train_dqn.main()",
+    "name":  "gait_v3",
+    "mode":  "improved"
+}

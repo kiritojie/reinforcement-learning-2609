@@ -53,11 +53,123 @@ def improved_reward(previous_frame, action, next_frame, info):
 
     return float(reward)
 
+
+
+# Reward V2
+GAIT_WEIGHT = 2.0
+LEG_MOTION_REF = 1.0
+
+
+def gait_reward_v2(previous_frame, action, next_frame, info):
+
+    progress = (next_frame["view_target_x"]
+                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+
+    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+
+    # Dynamic leg motion
+    def foot_separation(frame):
+        return (frame["bodies"][3]["x"]
+                - frame["bodies"][11]["x"]) / DISTANCE_SCALE
+
+    motion = abs(foot_separation(next_frame)
+                 - foot_separation(previous_frame)) / dt if dt > 0 else 0.0
+
+    gait = min(motion / LEG_MOTION_REF, 1.0)
+
+    reward = progress + GAIT_WEIGHT * max(progress, 0) * gait - TIME_WEIGHT * dt
+
+    if info["failed"]:
+        reward -= FAILURE_PENALTY
+
+    if info["success"]:
+        reward += SUCCESS_BONUS
+
+    return float(reward)
+
+# Reward V3
+PROGRESS_WEIGHT = 5.0
+GAIT_PENALTY = 0.5
+
+
+def gait_reward_v3(previous_frame, action, next_frame, info):
+
+    progress = (next_frame["view_target_x"]
+                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+
+    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+
+    def foot_separation(frame):
+        return (frame["bodies"][3]["x"]
+                - frame["bodies"][11]["x"]) / DISTANCE_SCALE
+
+    motion = abs(foot_separation(next_frame)
+                 - foot_separation(previous_frame)) / dt if dt > 0 else 0.0
+
+    gait = min(motion / LEG_MOTION_REF, 1.0)
+
+    reward = PROGRESS_WEIGHT * (
+        progress - GAIT_PENALTY * max(progress, 0) * (1 - gait)
+    ) - TIME_WEIGHT * dt
+
+    if info["failed"]:
+        reward -= FAILURE_PENALTY
+
+    if info["success"]:
+        reward += SUCCESS_BONUS
+
+    return float(reward)
+
+# No Posture Reward
+def no_posture_reward(previous_frame, action, next_frame, info):
+
+    progress = (next_frame["view_target_x"]
+                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+
+    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+
+    reward = progress - 0.01 * dt
+
+    if info["failed"]:
+        reward -= 2.0
+
+    if info["success"]:
+        reward += 10.0
+
+    return float(reward)
+
+
+# V3-A-F10 Reward
+def v3a_f10_reward(previous_frame, action, next_frame, info):
+
+    progress = (next_frame["view_target_x"]
+                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+
+    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+
+    reward = 5.0 * progress - 0.01 * dt
+
+    if info["failed"]:
+        reward -= 10.0
+
+    if info["success"]:
+        reward += 10.0
+
+    return float(reward)
+
+# Reward selector
 def get_reward_function(mode):
-    if mode == "baseline":
-        return baseline_reward
 
-    if mode == "improved":
-        return improved_reward
+    reward_functions = {
+        "baseline": baseline_reward,
+        "improved": improved_reward,
+        "gait_v2": gait_reward_v2,
+        "gait_v3": gait_reward_v3,
+        "no_posture": no_posture_reward,
+        "v3a_f10": v3a_f10_reward,
+    }
 
-    raise ValueError(f"Unknown reward mode: {mode}")
+    if mode not in reward_functions:
+        raise ValueError(f"Unknown reward mode: {mode}")
+
+    return reward_functions[mode]

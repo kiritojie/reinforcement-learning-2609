@@ -1,0 +1,7 @@
+﻿{
+    "final_lr":  3E-05,
+    "decay_start":  500000,
+    "initial_lr":  0.0003,
+    "decay_end":  1000000,
+    "schedule":  "linear_decay"
+}

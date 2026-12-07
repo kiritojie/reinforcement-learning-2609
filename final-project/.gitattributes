@@ -1,0 +1,3 @@
+/output/dqn/** -text
+/output/gait/** -text
+/output/v13_warm_start_logs_*/** -text

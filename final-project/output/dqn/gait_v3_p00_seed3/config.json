@@ -1,0 +1,28 @@
+{
+  "run_name": "gait_v3_p00_seed3",
+  "state_dim": 68,
+  "state_encoding": "classic68_v1",
+  "reward_mode": "improved",
+  "action_dim": 16,
+  "seed": 3,
+  "hidden_sizes": [
+    128,
+    128
+  ],
+  "total_steps": 100000,
+  "warmup_steps": 1000,
+  "update_interval": 4,
+  "target_interval": 500,
+  "replay_capacity": 50000,
+  "batch_size": 64,
+  "learning_rate": 0.0003,
+  "gamma": 0.99,
+  "epsilon_start": 1.0,
+  "epsilon_end": 0.05,
+  "time_limit": 120.0,
+  "timeout_is_terminal_for_learning": true,
+  "python": "3.12.4",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.2.6",
+  "device": "cpu"
+}

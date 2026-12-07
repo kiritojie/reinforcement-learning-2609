@@ -1,0 +1,6 @@
+﻿{
+    "reward_function":  "gait_reward_v2",
+    "LEG_MOTION_REF":  1,
+    "GAIT_WEIGHT":  2,
+    "TIME_WEIGHT":  0.01
+}

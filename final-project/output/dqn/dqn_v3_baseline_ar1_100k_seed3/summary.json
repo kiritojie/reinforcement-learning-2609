@@ -1,0 +1,35 @@
+{
+  "run_name": "dqn_v3_baseline_ar1_100k_seed3",
+  "action_repeat": 1,
+  "environment_steps": 100000,
+  "agent_decisions": 100000,
+  "optimizer_updates": 24751,
+  "completed_episodes": 157,
+  "seconds": 47.23,
+  "best_evaluation": {
+    "environment_steps": 45000,
+    "training_agent_decisions": 45000,
+    "optimizer_updates": 11001,
+    "steps": 462,
+    "distance": 4.300000190734863,
+    "sim_time": 15.399999618530273,
+    "episode_return": 2.0000001788139343,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 462,
+    "is_best_so_far": true
+  },
+  "final_evaluation": {
+    "environment_steps": 100000,
+    "training_agent_decisions": 100000,
+    "optimizer_updates": 24751,
+    "steps": 467,
+    "distance": 2.0999999046325684,
+    "sim_time": 15.566666603088379,
+    "episode_return": -0.2000001072883606,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 467,
+    "is_best_so_far": false
+  }
+}

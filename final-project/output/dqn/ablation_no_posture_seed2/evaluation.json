@@ -1,0 +1,1 @@
+﻿{"run_name": "ablation_no_posture_seed2", "state_encoding": "classic68_v1", "reward_mode": "improved", "training_steps": 100000, "steps": 3600, "distance": 1.2000000476837158, "sim_time": 120.0, "episode_return": -0.22561820983886713, "success": false, "end_reason": "timeout"}

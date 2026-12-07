@@ -1,0 +1,1 @@
+﻿{"run_name": "gait_v3_p00_seed3", "state_encoding": "classic68_v1", "reward_mode": "improved", "training_steps": 100000, "steps": 97, "distance": 1.0, "sim_time": 3.2333333492279053, "episode_return": 1.4833912301063545, "success": false, "end_reason": "failed"}

@@ -1,0 +1,35 @@
+{
+  "run_name": "dqn_v3_gait_v3_ar1_100k_seed3",
+  "action_repeat": 1,
+  "environment_steps": 100000,
+  "agent_decisions": 100000,
+  "optimizer_updates": 24751,
+  "completed_episodes": 272,
+  "seconds": 48.47,
+  "best_evaluation": {
+    "environment_steps": 30000,
+    "training_agent_decisions": 30000,
+    "optimizer_updates": 7251,
+    "steps": 3568,
+    "distance": 9.300000190734863,
+    "sim_time": 118.93333435058594,
+    "episode_return": 19.22036829045339,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 3568,
+    "is_best_so_far": true
+  },
+  "final_evaluation": {
+    "environment_steps": 100000,
+    "training_agent_decisions": 100000,
+    "optimizer_updates": 24751,
+    "steps": 380,
+    "distance": 1.7000000476837158,
+    "sim_time": 12.666666984558105,
+    "episode_return": 2.5469825340557746,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 380,
+    "is_best_so_far": false
+  }
+}

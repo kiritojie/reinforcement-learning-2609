@@ -1,0 +1,9 @@
+﻿{
+    "GAIT_PENALTY":  0,
+    "TIME_WEIGHT":  0.01,
+    "SUCCESS_BONUS":  10,
+    "FAILURE_PENALTY":  10,
+    "reward_function":  "gait_reward_v3",
+    "LEG_MOTION_REF":  1,
+    "PROGRESS_WEIGHT":  5
+}

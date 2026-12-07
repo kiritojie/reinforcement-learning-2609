@@ -1,0 +1,35 @@
+{
+  "run_name": "dqn_v3_no_posture_ar8_100k_seed1",
+  "action_repeat": 8,
+  "environment_steps": 100000,
+  "agent_decisions": 12668,
+  "optimizer_updates": 24751,
+  "completed_episodes": 373,
+  "seconds": 45.81,
+  "best_evaluation": {
+    "environment_steps": 100000,
+    "training_agent_decisions": 12668,
+    "optimizer_updates": 24751,
+    "steps": 2443,
+    "distance": 18.200000762939453,
+    "sim_time": 81.43333435058594,
+    "episode_return": 14.74848770141599,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 306,
+    "is_best_so_far": true
+  },
+  "final_evaluation": {
+    "environment_steps": 100000,
+    "training_agent_decisions": 12668,
+    "optimizer_updates": 24751,
+    "steps": 2443,
+    "distance": 18.200000762939453,
+    "sim_time": 81.43333435058594,
+    "episode_return": 14.74848770141599,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 306,
+    "is_best_so_far": true
+  }
+}

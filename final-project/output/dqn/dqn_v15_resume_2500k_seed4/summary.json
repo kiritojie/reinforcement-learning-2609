@@ -1,0 +1,38 @@
+{
+  "run_name": "dqn_v15_resume_2500k_seed4",
+  "action_repeat": 8,
+  "environment_steps": 2500000,
+  "double_dqn": false,
+  "n_step": 1,
+  "grad_clip_norm": null,
+  "agent_decisions": 315357,
+  "optimizer_updates": 624750,
+  "completed_episodes": 6550,
+  "seconds": 239.86,
+  "best_evaluation": {
+    "environment_steps": 2290000,
+    "training_agent_decisions": 288919,
+    "optimizer_updates": 572250,
+    "steps": 2319,
+    "distance": 99.4000015258789,
+    "sim_time": 77.30000305175781,
+    "episode_return": 482.82328903197964,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 290,
+    "is_best_so_far": true
+  },
+  "final_evaluation": {
+    "environment_steps": 2500000,
+    "training_agent_decisions": 315357,
+    "optimizer_updates": 624750,
+    "steps": 362,
+    "distance": 18.5,
+    "sim_time": 12.066666603088379,
+    "episode_return": 79.96981184959415,
+    "success": false,
+    "end_reason": "failed",
+    "episode_decisions": 46,
+    "is_best_so_far": false
+  }
+}

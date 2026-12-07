@@ -1,0 +1,1 @@
+﻿{"run_name": "gait_v2_w2_seed2", "state_encoding": "classic68_v1", "reward_mode": "improved", "training_steps": 100000, "steps": 3600, "distance": 2.299999952316284, "sim_time": 120.0, "episode_return": 4.721804061734128, "success": false, "end_reason": "timeout"}

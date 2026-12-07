@@ -1,0 +1,5 @@
+﻿{
+    "code":  "import reward; reward.POSTURE_WEIGHT=0.0; import train_dqn; train_dqn.main()",
+    "name":  "no_posture",
+    "mode":  "improved"
+}

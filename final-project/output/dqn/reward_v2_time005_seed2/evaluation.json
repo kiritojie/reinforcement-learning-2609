@@ -1,0 +1,1 @@
+﻿{"run_name": "reward_v2_time005_seed2", "state_encoding": "classic68_v1", "reward_mode": "improved", "training_steps": 100000, "steps": 62, "distance": 1.7000000476837158, "sim_time": 2.066666603088379, "episode_return": -1.052549638748169, "success": false, "end_reason": "failed"}
