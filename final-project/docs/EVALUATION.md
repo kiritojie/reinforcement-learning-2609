@@ -60,7 +60,20 @@ python analyze_failures.py
 | 交付模型扰动 ($\varepsilon=0.05$, 每模型 10 局) | 70 | 1.43% | 98.57% | 0.00% | 24.40 ± 20.53 | 20.21 | 110.15 |
 | 归档预算末尾模型 (`archived_budget_end_all7`) | 7 | 0.00% | 100.00% | 0.00% | 36.11 ± 22.83 | — | — |
 
-完整逐局数据已按 `docs/DATA_CONTRACT.md` 约定保存至 `output/evaluation/evaluation_episodes.json` 与 `output/evaluation/evaluation_episodes.csv`（共 258 局实测记录）。
+完整逐局数据已按 `docs/DATA_CONTRACT.md` 约定保存至 `output/evaluation/evaluation_episodes.json` 与 `output/evaluation/evaluation_episodes.csv`（含 68 维主档案 258 局 + 80 维补充评估 62 局，共 320 局实测记录）。
+
+### 2.3 80 维（`classic80_sincos_v1`）补充模型独立评估与 68-d vs 80-d 对比
+
+为补齐 [STATE80_RESULTS.md](STATE80_RESULTS.md) 中尚未开展的独立抗扰动评估，`evaluate_models.py` 在不改动原 68 维 7 种子主统计口径的前提下，对两份交付的 80 维模型完成了贪心复播、`export_replay.verify_replay` 回放校验与 $\varepsilon\in\{0.01, 0.02, 0.05\}$ 噪声压测（每模型每档 10 局，共 62 局，详见 `output/evaluation/state80_model_summary.csv`、`state80_vs_state68_comparison.csv` 与 [fig_eval_68d_vs_80d_comparison.png](../output/evaluation/fig_eval_68d_vs_80d_comparison.png)）：
+
+| 模型 / 编码组 | 距离 (m) | 用时 (s) | 平均速度 (m/s) | 回报 (`v3a_f10`) | 回放校验 | $\varepsilon=0.01$ 通关率 / 均距 | $\varepsilon=0.05$ 通关率 / 均距 |
+| --- | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| `dqn80_seed1_success` (80-d 续训) | **101.30** | 74.77 | 1.355 | 512.56 | 通过 | 0.0% / 37.93 m | 0.0% / 15.96 m |
+| `dqn80_seed3_speed` (80-d 热启动优化) | 100.30 | **70.27** | 1.427 | 507.98 | 通过 | **20.0%** / 59.81 m | 0.0% / 18.22 m |
+| **80-d 交付汇总（2 模型）** | **100.80** | **72.52**（最快 70.27） | 1.391 | 510.27 | 2/2 | **10.0%** / 48.87 m | 0.0% / 17.09 m |
+| **68-d 交付汇总（7 种子）** | **100.53** | **82.75**（最快 70.30） | 1.249 | 508.59 | 7/7 | **8.57%** / 55.45 m | **1.43%** / 24.40 m |
+
+- **68-d vs 80-d 客观结论**：在同预算 2M 从零训练对照（`output/state80/comparison_2m.csv`）中，Seed 1 上 80-d 略高（`96.2m vs 94.8m`，均未通关），Seed 2 上 68-d 通关而 80-d 超时（`100.2m vs 94.2m`）；两份 80-d 交付模型在贪心模式下均收敛到与 68-d 相同的 5 个核心步态掩码（`14:WOP / 11:QWP / 6:WO / 9:QP / 2:W`），且在 $\varepsilon=0.01$ 轻微噪声下通关率同样骤降至 **10.0%**（68-d 为 **8.57%**）。因此 80 维 `sin/cos` 编码在当前课堂 DQN 下可取得相近最优表现（热启动最快 `70.27s`），但不构成对 68 维的普遍优势。
 
 ---
 
@@ -125,7 +138,7 @@ python analyze_failures.py
 - `output/failure_analysis/`：`failure_eval_modes_summary.csv`、`failure_train_modes_summary.csv`、`failure_by_reward_and_stage.csv`、`degradation_seed1_to_7.csv`、`perturbation_failure_zones.csv`、`typical_failure_cases.csv`、4 张失败分析图表
 
 ### 诚实边界说明
-1. 仓库训练档案全部使用 68 维编码（`classic68_v1`），无 80 维训练检查点，故本评估不包含 68 vs 80 维训练性能对比；
+1. 主实验 176 组归档训练全部使用 68 维编码（`classic68_v1`）；新增 80 维（`classic80_sincos_v1`）补充实验包含 2 个从零 2M 对照种子与 2 个续训/热启动通关模型，实测与 68 维表现相近且同样存在轻微噪声敏感性，不宣称 80 维普遍优于 68 维；
 2. 未运行 PPO 对照，评估对象严格限定在小组自研课堂 DQN 框架内；
 3. 游戏网页演示（`https://run.lyihub.com/`）需在浏览器中手动上传 `replays/seed4_success.bin` 或 `replays/seed6_success.bin` 播放，本离线脚本仅完成了本地 Windows DLL 复播与校验，未在网页端自动上传或提交排行榜。
 

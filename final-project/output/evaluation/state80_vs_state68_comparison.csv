@@ -1,0 +1,3 @@
+encoding_group,state_dim,models_evaluated,greedy_pass_rate_pct,greedy_mean_dist_m,greedy_fastest_time_s,greedy_mean_time_s,eps_0.01_pass_rate_pct,eps_0.01_mean_dist_m,eps_0.05_pass_rate_pct,eps_0.05_mean_dist_m
+68-d Delivered (7 Seeds),68,7,100.0,100.5286,70.3,82.7524,8.57,55.4514,1.43,24.4043
+80-d Delivered (2 Supplemental Models),80,2,100.0,100.8,70.2667,72.5167,10.0,48.87,0.0,17.09

@@ -38,6 +38,23 @@ from train_dqn import ENCODINGS, HIDDEN_SIZE, SCALING_OPTIONS, build_q_network
 ROOT = Path(__file__).resolve().parent
 SUCCESS_CSV = ROOT / "docs" / "success_models.csv"
 SMOKE_CKPT = ROOT / "output" / "dqn" / "smoke68_seed1" / "model.pt"
+STATE80_COMP_CSV = ROOT / "output" / "state80" / "comparison_2m.csv"
+STATE80_DELIVERIES = [
+    {
+        "model_id": "dqn80_seed1_success",
+        "seed_label": "seed1_80d",
+        "training_note": "80-d Seed 1 resume (2.03M frames)",
+        "checkpoint": "models/dqn80_seed1_success.pt",
+        "replay": "replays/80dim_seed1_success.bin",
+    },
+    {
+        "model_id": "dqn80_seed3_speed",
+        "seed_label": "seed3_80d_speed",
+        "training_note": "80-d Seed 3 warm-start speed opt (390k frames)",
+        "checkpoint": "models/dqn80_seed3_speed.pt",
+        "replay": "replays/80dim_speed_success.bin",
+    },
+]
 REPLAYS_DIR = ROOT / "replays"
 OUT_DIR = ROOT / "output" / "evaluation"
 
@@ -485,6 +502,67 @@ def plot_robustness_perturbation(all_episodes: list[dict], epsilons: list[float]
     savefig(OUT_DIR / "fig_eval_robustness_perturbation.png")
 
 
+def plot_68d_vs_80d_comparison(
+    all_episodes: list[dict],
+    epsilons: tuple[float, ...],
+) -> None:
+    """Plot 68-d vs 80-d matched 2M comparison and noise-robustness comparison."""
+    if not STATE80_COMP_CSV.exists():
+        return
+    with STATE80_COMP_CSV.open(newline="", encoding="utf-8-sig") as f:
+        comp_rows = list(csv.DictReader(f))
+
+    seeds_comp = sorted({int(r["seed"]) for r in comp_rows})
+    d68 = [next(float(r["best_distance_m"]) for r in comp_rows if int(r["seed"]) == s and int(r["state_dim"]) == 68) for s in seeds_comp]
+    d80 = [next(float(r["best_distance_m"]) for r in comp_rows if int(r["seed"]) == s and int(r["state_dim"]) == 80) for s in seeds_comp]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.5))
+    x = np.arange(len(seeds_comp))
+    w = 0.34
+    b1 = ax1.bar(x - w / 2, d68, w, label="68-d (V14 Archive)", color="#0284C7", edgecolor="#0F2942", linewidth=0.6)
+    b2 = ax1.bar(x + w / 2, d80, w, label="80-d sin/cos (2M From Scratch)", color="#94A3B8", edgecolor="#0F2942", linewidth=0.6)
+    ax1.axhline(100.0, color="#0F2942", linestyle="--", linewidth=1.1, label="100m Finish")
+    for bar, val in zip(b1, d68):
+        ax1.text(bar.get_x() + bar.get_width() / 2, val + 1.5, f"{val:.1f}m", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#0284C7")
+    for bar, val in zip(b2, d80):
+        ax1.text(bar.get_x() + bar.get_width() / 2, val + 1.5, f"{val:.1f}m", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#0F2942")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([f"Seed {s}\n(2M Budget)" for s in seeds_comp], fontsize=10.0)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("最佳评估距离 (m)")
+    ax1.set_title("同预算 2M 从零训练对照：68-d vs 80-d")
+    ax1.legend(fontsize=8.5, loc="lower right")
+    ax1.grid(True, axis="y", linestyle=":", alpha=0.4)
+
+    eps_all = [0.0, *epsilons]
+    sr68, sr80 = [], []
+    for eps in eps_all:
+        if eps == 0.0:
+            s68 = [r for r in all_episodes if r["group"] == "winning_greedy"]
+            s80 = [r for r in all_episodes if r["group"] == "state80_greedy"]
+        else:
+            s68 = [r for r in all_episodes if r["group"] == "winning_perturbed" and abs(r["epsilon"] - eps) < 1e-9]
+            s80 = [r for r in all_episodes if r["group"] == "state80_perturbed" and abs(r["epsilon"] - eps) < 1e-9]
+        sr68.append(100.0 * sum(1 for r in s68 if r["success"]) / len(s68) if s68 else 0.0)
+        sr80.append(100.0 * sum(1 for r in s80 if r["success"]) / len(s80) if s80 else 0.0)
+
+    ax2.plot(eps_all, sr68, marker="o", linewidth=2.4, color="#0284C7", label="68-d Winning (7 Seeds)")
+    ax2.plot(eps_all, sr80, marker="s", linewidth=2.4, linestyle="--", color="#0F2942", label="80-d Delivered (2 Models)")
+    for xv, y68, y80 in zip(eps_all, sr68, sr80):
+        ax2.text(xv, y68 + 3.2, f"{y68:.1f}%", ha="center", fontsize=8.5, fontweight="bold", color="#0284C7")
+        if abs(y80 - y68) > 4.0 or xv > 0:
+            ax2.text(xv, max(y80 - 6.5, 1.5), f"{y80:.1f}%", ha="center", fontsize=8.5, fontweight="bold", color="#0F2942")
+    ax2.set_xticks(eps_all)
+    ax2.set_ylim(0, 114)
+    ax2.set_xlabel("动作扰动概率 ε")
+    ax2.set_ylabel("通关率 (%)")
+    ax2.set_title("噪声鲁棒性对比：68-d vs 80-d")
+    ax2.legend(fontsize=8.5, loc="upper right")
+    ax2.grid(True, linestyle=":", alpha=0.4)
+
+    savefig(OUT_DIR / "fig_eval_68d_vs_80d_comparison.png")
+
+
 def evaluate_all(perturb_episodes: int = 10, update_replays: bool = True) -> dict:
     """Run all Role-5 evaluation suites and save deliverables."""
     configure_fonts()
@@ -739,6 +817,126 @@ def evaluate_all(perturb_episodes: int = 10, update_replays: bool = True) -> dic
                 smoke_status["validation_error"] = str(exc)
         else:
             smoke_status["validation_error"] = "Checkpoint file not found."
+
+        # Group D: Supplemental 80-d delivered checkpoints (isolated from 68-d 7-seed archive).
+        state80_summary_rows: list[dict] = []
+        for idx80, item in enumerate(STATE80_DELIVERIES, start=1):
+            ckpt_rel = item["checkpoint"]
+            replay_rel = item["replay"]
+            ckpt_path = ROOT / ckpt_rel
+            replay_path = ROOT / replay_rel
+            if not ckpt_path.exists():
+                continue
+            net80, cfg80, _ = load_network_from_checkpoint(ckpt_path)
+            sd80 = cfg80["state_dim"]
+            rm80 = cfg80["reward_mode"]
+            tl80 = float(cfg80["time_limit"])
+            ar80 = int(cfg80.get("action_repeat", 8))
+            env80 = get_env(sd80, rm80, tl80)
+
+            rep80_info = verify_replay(replay_path) if replay_path.exists() else None
+            g80 = run_episode(
+                env80,
+                network=net80,
+                action_repeat=ar80,
+                epsilon=0.0,
+                action_seed=None,
+                record_frames=True,
+            )
+            g80_rec = g80["episode_record"]
+            episode_counter += 1
+            all_episodes.append(
+                {
+                    "episode": episode_counter,
+                    "group": "state80_greedy",
+                    "model_id": item["model_id"],
+                    "seed_label": item["seed_label"],
+                    "run_name": cfg80.get("run_name", item["model_id"]),
+                    "checkpoint_path": ckpt_rel,
+                    "state_dim": sd80,
+                    "state_encoding": cfg80["state_encoding"],
+                    "reward_mode": rm80,
+                    "action_repeat": ar80,
+                    "epsilon": 0.0,
+                    **g80_rec,
+                }
+            )
+            splits80 = compute_10m_splits(800 + idx80, g80["frame_rows"])
+            fastest80 = max(splits80, key=lambda x: x["mean_speed_mps"]) if splits80 else None
+
+            eps80_summary: dict[float, tuple[float, float]] = {}
+            for eps in epsilons:
+                p_succ = 0
+                p_dists = []
+                for rep_idx in range(perturb_episodes):
+                    p_seed = 80000 + idx80 * 1000 + int(round(eps * 1000)) * 100 + rep_idx
+                    p_res = run_episode(
+                        env80,
+                        network=net80,
+                        action_repeat=ar80,
+                        epsilon=eps,
+                        action_seed=p_seed,
+                        record_frames=False,
+                    )
+                    p_rec = p_res["episode_record"]
+                    episode_counter += 1
+                    all_episodes.append(
+                        {
+                            "episode": episode_counter,
+                            "group": "state80_perturbed",
+                            "model_id": item["model_id"],
+                            "seed_label": item["seed_label"],
+                            "run_name": cfg80.get("run_name", item["model_id"]),
+                            "checkpoint_path": ckpt_rel,
+                            "state_dim": sd80,
+                            "state_encoding": cfg80["state_encoding"],
+                            "reward_mode": rm80,
+                            "action_repeat": ar80,
+                            "epsilon": eps,
+                            **p_rec,
+                        }
+                    )
+                    if p_rec["success"]:
+                        p_succ += 1
+                    p_dists.append(p_rec["distance"])
+                eps80_summary[eps] = (
+                    100.0 * p_succ / perturb_episodes if perturb_episodes > 0 else 0.0,
+                    statistics.mean(p_dists) if p_dists else 0.0,
+                )
+
+            top_masks80 = [
+                f"{mask_to_label(m)}({100.0 * cnt / g80_rec['decisions']:.1f}%)"
+                for m, cnt in g80["action_counts"].most_common(5)
+            ]
+            state80_summary_rows.append(
+                {
+                    "model_id": item["model_id"],
+                    "training_note": item["training_note"],
+                    "state_dim": sd80,
+                    "state_encoding": cfg80["state_encoding"],
+                    "checkpoint_path": ckpt_rel,
+                    "checkpoint_sha256": sha256_file(ckpt_path),
+                    "replay_path": replay_rel,
+                    "replay_verified": bool(rep80_info and rep80_info.get("success")),
+                    "distance_m": round(g80_rec["distance"], 4),
+                    "sim_time_s": round(g80_rec["sim_time"], 4),
+                    "physics_frames": g80_rec["steps"],
+                    "decisions": g80_rec["decisions"],
+                    "mean_speed_mps": round(g80_rec["mean_speed_mps"], 4),
+                    "fastest_10m_segment": f"{fastest80['start_m']}-{fastest80['end_m']}m ({fastest80['mean_speed_mps']:.3f} m/s)" if fastest80 else "",
+                    "episode_return_v3af10": round(g80_rec["episode_return"], 4),
+                    "success": g80_rec["success"],
+                    "action_entropy_bits": round(g80_rec["action_entropy_bits"], 4),
+                    "unique_actions": g80_rec["unique_actions"],
+                    "top5_actions": "; ".join(top_masks80),
+                    "eps_0.01_pass_rate_pct": round(eps80_summary[0.01][0], 2),
+                    "eps_0.01_mean_dist_m": round(eps80_summary[0.01][1], 2),
+                    "eps_0.02_pass_rate_pct": round(eps80_summary[0.02][0], 2),
+                    "eps_0.02_mean_dist_m": round(eps80_summary[0.02][1], 2),
+                    "eps_0.05_pass_rate_pct": round(eps80_summary[0.05][0], 2),
+                    "eps_0.05_mean_dist_m": round(eps80_summary[0.05][1], 2),
+                }
+            )
     finally:
         for env in envs.values():
             env.close()
@@ -804,6 +1002,10 @@ def evaluate_all(perturb_episodes: int = 10, update_replays: bool = True) -> dic
         ("winning_eps_0.01", lambda r: r["group"] == "winning_perturbed" and abs(r["epsilon"] - 0.01) < 1e-9),
         ("winning_eps_0.02", lambda r: r["group"] == "winning_perturbed" and abs(r["epsilon"] - 0.02) < 1e-9),
         ("winning_eps_0.05", lambda r: r["group"] == "winning_perturbed" and abs(r["epsilon"] - 0.05) < 1e-9),
+        ("state80_greedy", lambda r: r["group"] == "state80_greedy"),
+        ("state80_eps_0.01", lambda r: r["group"] == "state80_perturbed" and abs(r["epsilon"] - 0.01) < 1e-9),
+        ("state80_eps_0.02", lambda r: r["group"] == "state80_perturbed" and abs(r["epsilon"] - 0.02) < 1e-9),
+        ("state80_eps_0.05", lambda r: r["group"] == "state80_perturbed" and abs(r["epsilon"] - 0.05) < 1e-9),
     ]
     group_summary_rows = []
     for gname, pred in group_specs:
@@ -866,6 +1068,51 @@ def evaluate_all(perturb_episodes: int = 10, update_replays: bool = True) -> dic
         group_summary_rows,
     )
     write_csv(OUT_DIR / "model_summary.csv", list(model_summary_rows[0].keys()), model_summary_rows)
+    if state80_summary_rows:
+        write_csv(
+            OUT_DIR / "state80_model_summary.csv",
+            list(state80_summary_rows[0].keys()),
+            state80_summary_rows,
+        )
+        s68_g = next(r for r in group_summary_rows if r["policy_group"] == "winning_greedy_all7")
+        s68_e01 = next(r for r in group_summary_rows if r["policy_group"] == "winning_eps_0.01")
+        s68_e05 = next(r for r in group_summary_rows if r["policy_group"] == "winning_eps_0.05")
+        s80_g = next(r for r in group_summary_rows if r["policy_group"] == "state80_greedy")
+        s80_e01 = next(r for r in group_summary_rows if r["policy_group"] == "state80_eps_0.01")
+        s80_e05 = next(r for r in group_summary_rows if r["policy_group"] == "state80_eps_0.05")
+        comp_summary = [
+            {
+                "encoding_group": "68-d Delivered (7 Seeds)",
+                "state_dim": 68,
+                "models_evaluated": 7,
+                "greedy_pass_rate_pct": s68_g["success_rate_pct"],
+                "greedy_mean_dist_m": s68_g["mean_distance_m"],
+                "greedy_fastest_time_s": min(float(r["sim_time_s"]) for r in model_summary_rows),
+                "greedy_mean_time_s": s68_g["mean_sim_time_s"],
+                "eps_0.01_pass_rate_pct": s68_e01["success_rate_pct"],
+                "eps_0.01_mean_dist_m": s68_e01["mean_distance_m"],
+                "eps_0.05_pass_rate_pct": s68_e05["success_rate_pct"],
+                "eps_0.05_mean_dist_m": s68_e05["mean_distance_m"],
+            },
+            {
+                "encoding_group": "80-d Delivered (2 Supplemental Models)",
+                "state_dim": 80,
+                "models_evaluated": len(state80_summary_rows),
+                "greedy_pass_rate_pct": s80_g["success_rate_pct"],
+                "greedy_mean_dist_m": s80_g["mean_distance_m"],
+                "greedy_fastest_time_s": min(float(r["sim_time_s"]) for r in state80_summary_rows),
+                "greedy_mean_time_s": s80_g["mean_sim_time_s"],
+                "eps_0.01_pass_rate_pct": s80_e01["success_rate_pct"],
+                "eps_0.01_mean_dist_m": s80_e01["mean_distance_m"],
+                "eps_0.05_pass_rate_pct": s80_e05["success_rate_pct"],
+                "eps_0.05_mean_dist_m": s80_e05["mean_distance_m"],
+            },
+        ]
+        write_csv(
+            OUT_DIR / "state80_vs_state68_comparison.csv",
+            list(comp_summary[0].keys()),
+            comp_summary,
+        )
 
     ep_fields = list(all_episodes[0].keys())
     write_csv(OUT_DIR / "evaluation_episodes.csv", ep_fields, all_episodes)
@@ -884,6 +1131,7 @@ def evaluate_all(perturb_episodes: int = 10, update_replays: bool = True) -> dic
         "reward_mode": "v3a_f10 (smoke68 uses baseline)",
         "verification_records": verification_records,
         "smoke_checkpoint_status": smoke_status,
+        "state80_summary": state80_summary_rows,
         "total_episodes": len(all_episodes),
         "episodes": all_episodes,
     }
@@ -897,6 +1145,7 @@ def evaluate_all(perturb_episodes: int = 10, update_replays: bool = True) -> dic
     plot_speed_splits(splits_by_seed)
     plot_action_distribution(action_profiles, decisions_by_seed)
     plot_robustness_perturbation(all_episodes, epsilons)
+    plot_68d_vs_80d_comparison(all_episodes, epsilons)
 
     return {
         "output_dir": str(OUT_DIR),

@@ -3,11 +3,11 @@
 - **Slide Deck**: `docs/PRESENTATION.pptx` (**14 slides**, 16:9 widescreen, white + light-blue visual theme, 100% English)
 - **Builders**: `build_slides_en_charts.py` + `build_presentation.py`
 - **Team 7 Roster**:
-  - **Role 1 (Environment & Encoders)**: LI Zhijie (`#1240011385`)
-  - **Role 2 (DQN Training)**: LUO Tao (`#1240010368`)
-  - **Role 3 (Reward Design)**: YE Haoming (`#1240011062`)
-  - **Role 4 (Experiments & Analysis)**: WANG Jiuzhou (`#1240028606`)
-  - **Role 5 (Evaluation, Failure Study, Demo & PPT)**: ZHA Shuxiang (`#1240010243`)
+  - **Role 1 (Environment & Encoders)**: LI Zhijie (`#40`)
+  - **Role 2 (DQN Training)**: LUO Tao (`#37`)
+  - **Role 3 (Reward Design)**: YE Haoming (`#38`)
+  - **Role 4 (Experiments & Analysis)**: WANG Jiuzhou (`#49`)
+  - **Role 5 (Evaluation, Failure Study, Demo & PPT)**: ZHA Shuxiang (`#36`)
 
 ---
 
@@ -27,7 +27,7 @@
 ## 2. Slide-by-Slide Talking Points
 
 ### Section 0 · Title (Slide 1 · 1.0 min)
-- State **Team 7**, course (`BSAI402EX1-6D3A1E`), and introduce all 5 members with their `#NO.` IDs (`LI Zhijie #1240011385`, `LUO Tao #1240010368`, `YE Haoming #1240011062`, `WANG Jiuzhou #1240028606`, `ZHA Shuxiang #1240010243`) and module ownership.
+- State **Team 7**, course (`BSAI402EX1-6D3A1E`), and introduce all 5 members with their `#NO.` IDs (`LI Zhijie #40`, `LUO Tao #37`, `YE Haoming #38`, `WANG Jiuzhou #49`, `ZHA Shuxiang #36`) and module ownership.
 
 ### Section 1 · Problem Statement (Slides 2–3 · 3.0 min)
 - **Slide 2 (`Classic 100m Physics Task & Core Control Challenges`)**: Walk through the 100m track schematic (12 rigid bodies, 16 `Q/W/O/P` masks, 50m hurdle, 100m sandpit jump `jump_landed && !failed && !timeout`, 120s limit). Highlight that random `AR=8` averages only **0.55 m** with **100% falls**, underscoring why balance, sparse feedback, multi-stage transitions, and forgetting make this hard.
