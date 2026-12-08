@@ -1,0 +1,5 @@
+seed,state_dim,budget_frames,best_distance_m,best_success,best_end_reason,best_training_frame,budget_end_distance_m,budget_end_success,source
+1,68,2000000,94.8,False,failed,1770000,16.1,False,teammate_archive
+1,80,2000000,96.2,False,failed,1890000,10.4,False,local_verified_run
+2,68,2000000,100.2,True,success,960000,15.5,False,teammate_archive
+2,80,2000000,94.2,False,timeout,930000,20.5,False,local_verified_run
