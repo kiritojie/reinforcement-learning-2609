@@ -1,5 +1,8 @@
 # 5 号分工交付：模型评估、指标统计、失败分析与回放验证
 
+> 2026-12-08补充：本文保留原68维档案的分析范围。新增80维从零训练、续训和热启动优化结果见 [80维补充实验](STATE80_RESULTS.md)，不与旧固定预算对照混用。
+
+
 本文档汇总 **5 号（评估演示）** 的评估脚本、逐局数据、失败分析与复现方法，所有实验数值均来自本地 Windows 物理 DLL 实测（`evaluate_models.py`）与仓库 176 组归档日志离线分析（`analyze_failures.py`）。
 
 ---
@@ -125,3 +128,4 @@ python analyze_failures.py
 1. 仓库训练档案全部使用 68 维编码（`classic68_v1`），无 80 维训练检查点，故本评估不包含 68 vs 80 维训练性能对比；
 2. 未运行 PPO 对照，评估对象严格限定在小组自研课堂 DQN 框架内；
 3. 游戏网页演示（`https://run.lyihub.com/`）需在浏览器中手动上传 `replays/seed4_success.bin` 或 `replays/seed6_success.bin` 播放，本离线脚本仅完成了本地 Windows DLL 复播与校验，未在网页端自动上传或提交排行榜。
+

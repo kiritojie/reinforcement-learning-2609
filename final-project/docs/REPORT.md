@@ -1,5 +1,8 @@
 # 基于 DQN 的 QWOP 风格百米跑步强化学习期末项目报告
 
+> 2026-12-08补充：本文保留原68维档案的分析范围。新增80维从零训练、续训和热启动优化结果见 [80维补充实验](STATE80_RESULTS.md)，不与旧固定预算对照混用。
+
+
 **课程**：MUST 强化学习（学期 2609，BSAI402EX1-6D3A1E）  
 **项目**：经典 100 米跑步游戏 + Deep Q-Network（课堂 Week 8 / Lab 3 范围）  
 **报告整合**：4 号（实验分析）  
@@ -227,3 +230,4 @@ V7 将 ε 提前在 250k 或 500k 帧降到 0.05；V10/V11 比较经验池 25k/5
 9. `output/analysis/fig_success_vs_budget_end.png`  
 
 重新生成：在 `final-project/` 执行 `python3 analyze_experiments.py`。
+
