@@ -38,5 +38,20 @@ __pycache__/
 !/output/analysis/*.md
 !/output/analysis/*.json
 
+!/output/evaluation/
+/output/evaluation/*
+!/output/evaluation/*.png
+!/output/evaluation/*.csv
+!/output/evaluation/*.json
+
+!/output/failure_analysis/
+/output/failure_analysis/*
+!/output/failure_analysis/*.png
+!/output/failure_analysis/*.csv
+
+!/output/slides_en_charts/
+/output/slides_en_charts/*
+!/output/slides_en_charts/*.png
+
 /replays/*.bin
 !/replays/seed[1-7]_success.bin

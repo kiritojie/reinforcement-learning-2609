@@ -1,0 +1,25 @@
+epsilon,total_episodes,category,category_zh,count,share_pct,mean_distance_m
+0.01,70,early_start_fall,起跑跌倒 (<5m),1,1.43,4.1
+0.01,70,short_range_fall,短距跌倒 (5–25m),13,18.57,15.062
+0.01,70,mid_course_fall,中段跌倒 (25–50m),18,25.71,40.278
+0.01,70,hurdle_zone_fall,跨栏区跌倒 (50–60m),8,11.43,53.8
+0.01,70,late_course_fall,后半程跌倒 (60–95m),23,32.86,79.426
+0.01,70,finish_zone_fall,终点前跌倒 (≥95m),1,1.43,96.9
+0.01,70,timeout,超时未完赛 (timeout),0,0.0,
+0.01,70,success,成功通关 (success),6,8.57,100.433
+0.02,70,early_start_fall,起跑跌倒 (<5m),8,11.43,2.65
+0.02,70,short_range_fall,短距跌倒 (5–25m),16,22.86,14.763
+0.02,70,mid_course_fall,中段跌倒 (25–50m),19,27.14,39.6
+0.02,70,hurdle_zone_fall,跨栏区跌倒 (50–60m),8,11.43,54.65
+0.02,70,late_course_fall,后半程跌倒 (60–95m),14,20.0,77.971
+0.02,70,finish_zone_fall,终点前跌倒 (≥95m),2,2.86,96.75
+0.02,70,timeout,超时未完赛 (timeout),0,0.0,
+0.02,70,success,成功通关 (success),3,4.29,100.267
+0.05,70,early_start_fall,起跑跌倒 (<5m),11,15.71,2.518
+0.05,70,short_range_fall,短距跌倒 (5–25m),29,41.43,13.183
+0.05,70,mid_course_fall,中段跌倒 (25–50m),23,32.86,36.026
+0.05,70,hurdle_zone_fall,跨栏区跌倒 (50–60m),4,5.71,54.3
+0.05,70,late_course_fall,后半程跌倒 (60–95m),2,2.86,76.2
+0.05,70,finish_zone_fall,终点前跌倒 (≥95m),0,0.0,
+0.05,70,timeout,超时未完赛 (timeout),0,0.0,
+0.05,70,success,成功通关 (success),1,1.43,100.1

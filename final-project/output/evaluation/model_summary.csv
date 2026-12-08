@@ -1,0 +1,8 @@
+seed,run,budget_frames,best_training_frame,distance_m,sim_time_s,steps,decisions,mean_speed_mps,fastest_10m_split,slowest_10m_split,episode_return,mean_max_q,mean_q_margin,action_entropy_bits,unique_actions,budget_end_distance_m,budget_end_success,sha256_ok,replay_dll_ok,robust_sr_eps001,robust_sr_eps002,robust_sr_eps005,robust_mean_dist_eps005
+1,dqn_v15_resume_2500k_seed1,2500000,2050000,100.3,74.1333,2224,278,1.353,20-30m (1.685 m/s),0-10m (0.855 m/s),507.8677,25.1991,0.2585,3.1271,13,55.0,False,True,True,0.1,0.1,0.1,29.05
+2,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed2,2000000,960000,100.2,117.8667,3536,442,0.8501,20-30m (1.523 m/s),90-100m (0.389 m/s),504.6921,22.2041,0.5593,3.1191,15,15.5,False,True,True,0.0,0.0,0.0,25.95
+3,dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed3,1500000,1390000,100.6,86.4,2592,324,1.1644,10-20m (1.775 m/s),90-100m (0.607 m/s),511.9691,20.2525,0.268,3.2764,14,68.7,False,True,True,0.1,0.0,0.0,27.22
+4,dqn_v16_resume_3m_seed4,3000000,2910000,100.5,70.3,2109,264,1.4296,80-90m (1.765 m/s),0-10m (1.154 m/s),508.9435,25.6315,0.2,3.2075,15,23.2,False,True,True,0.0,0.1,0.0,18.67
+5,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed5,2000000,1940000,100.8,76.5,2295,287,1.3176,30-40m (1.622 m/s),90-100m (1.056 m/s),508.6521,23.6666,0.2598,3.3703,14,55.7,False,True,True,0.0,0.0,0.0,22.78
+6,dqn_v15_resume_2500k_seed6,2500000,2230000,101.1,70.4333,2113,265,1.4354,40-50m (1.714 m/s),50-60m (1.068 m/s),510.5084,24.8739,0.2357,3.517,16,21.2,False,True,True,0.2,0.0,0.0,23.74
+7,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed7,2000000,1990000,100.2,83.6333,2509,314,1.1981,20-30m (1.442 m/s),90-100m (0.698 m/s),507.519,23.4882,0.2528,3.364,16,13.5,False,True,True,0.2,0.1,0.0,23.42

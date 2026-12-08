@@ -1,0 +1,8 @@
+seed,stitched_runs,first_clearance_frame,best_clearance_frame,best_distance_m,total_evaluations,passing_evaluations,evals_from_first_clearance,post_clearance_pass_rate_pct,min_distance_after_best_m,max_drop_after_best_m,budget_end_frame,budget_end_distance_m,budget_end_success,budget_end_reason
+1,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed1 -> dqn_v15_resume_2500k_seed1,2050000,2050000,100.3,250,2,46,4.35,7.3,93.0,2500000,55.0,False,failed
+2,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed2,960000,960000,100.2,200,1,105,0.95,0.2,100.0,2000000,15.5,False,failed
+3,dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed3,1390000,1390000,100.6,150,1,12,8.33,11.2,89.4,1500000,68.7,False,failed
+4,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed4 -> dqn_v15_resume_2500k_seed4 -> dqn_v16_resume_3m_seed4,2910000,2910000,100.5,300,1,10,10.0,11.7,88.8,3000000,23.2,False,failed
+5,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed5,1940000,1940000,100.8,200,1,7,14.29,13.1,87.7,2000000,55.7,False,failed
+6,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed6 -> dqn_v15_resume_2500k_seed6,2010000,2230000,101.1,250,3,50,6.0,5.7,95.4,2500000,21.2,False,failed
+7,dqn_v14_replay100k_early500k_v3af10_ar8_2m_seed7,1990000,1990000,100.2,200,1,2,50.0,13.5,86.7,2000000,13.5,False,failed

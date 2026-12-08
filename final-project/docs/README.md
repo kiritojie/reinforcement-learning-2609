@@ -5,3 +5,7 @@
 - [实验分析协议](ANALYSIS_PROTOCOL.md)
 - [整合报告](REPORT.md)
 - [分析产出](../output/analysis/README.md)
+- [5 号模型评估与失败分析](EVALUATION.md)
+- [英文展示文稿 (PPTX)](PRESENTATION.pptx)
+- [20 分钟展示讲稿与 Demo 指南](PRESENTATION_SCRIPT.md)
+- [英文学术海报 (A1 Poster)](POSTER.pptx)
