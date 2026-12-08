@@ -12,8 +12,7 @@ import torch
 
 from environment import RunningEnv
 from project_setup import prepare_game
-from state_encoder import STATE_ENCODING
-from train_dqn import HIDDEN_SIZE, SCALING_OPTIONS, build_q_network, evaluate_episode, make_env
+from train_dqn import ENCODINGS, HIDDEN_SIZE, SCALING_OPTIONS, build_q_network, evaluate_episode, make_env
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -21,7 +20,6 @@ SEED3_CHECKPOINT = (
     PROJECT_DIR / "output" / "dqn" / "dqn_v11_replay100k_early500k_v3af10_ar8_1500k_seed3" / "best_model.pt"
 )
 SEED3_REPLAY = PROJECT_DIR / "replays" / "seed3_success.bin"
-STATE_DIM = 68
 ACTION_COUNT = 16
 ACTION_REPEAT = 8
 WEB_FRAME_LIMIT = 30_000
@@ -88,17 +86,18 @@ def verify_replay(path: Path) -> dict:
 def export_replay(checkpoint_path: Path, output: Path) -> dict:
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     config = checkpoint["config"]
-    if config["state_dim"] != STATE_DIM or config["state_encoding"] != STATE_ENCODING:
-        raise ValueError("Replay export requires a classic68_v1 checkpoint.")
+    state_dim = config["state_dim"]
+    if state_dim not in ENCODINGS or config["state_encoding"] != ENCODINGS[state_dim]:
+        raise ValueError("Replay export requires a matching 68- or 80-dimensional encoding.")
     if config.get("action_repeat") != ACTION_REPEAT or config["action_dim"] != ACTION_COUNT:
         raise ValueError("Replay export requires action repeat 8 and 16 action masks.")
     if config["hidden_sizes"] != [HIDDEN_SIZE, HIDDEN_SIZE]:
         raise ValueError("Checkpoint hidden-layer sizes do not match the DQN.")
 
     scaling = {key: config.get(key, False) for key in SCALING_OPTIONS}
-    network = build_q_network(STATE_DIM, ACTION_COUNT, **scaling).eval()
+    network = build_q_network(state_dim, ACTION_COUNT, **scaling).eval()
     network.load_state_dict(checkpoint["model"])
-    with closing(make_env(STATE_DIM, config["reward_mode"], config["time_limit"])) as env:
+    with closing(make_env(state_dim, config["reward_mode"], config["time_limit"])) as env:
         observation, _ = env.reset()
         recorder = ActionRecorder(env)
         episode = evaluate_episode(recorder, network, observation, action_repeat=ACTION_REPEAT)
@@ -132,3 +131,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

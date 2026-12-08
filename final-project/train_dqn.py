@@ -190,6 +190,17 @@ def make_env(state_dim: int, reward_mode: str, time_limit: float = TIME_LIMIT) -
     )
 
 
+def evaluation_score(episode: dict, selection_metric: str) -> tuple:
+    """先保证通关，再按选定指标比较模型。"""
+    if selection_metric == "success_then_time":
+        if episode["success"]:
+            return (True, -episode["sim_time"], episode["distance"])
+        return (False, episode["distance"], 0.0)
+    if selection_metric == "success_then_distance":
+        return (episode["success"], episode["distance"])
+    raise ValueError("Unknown model selection metric.")
+
+
 def evaluate_episode(
     env: RunningEnv, network: torch.nn.Module, state: np.ndarray, *, action_repeat: int = 1,
 ) -> dict:
@@ -264,7 +275,10 @@ def train(
     initial_epsilon: float = 1.0, init_checkpoint: Path | None = None, checkpoint_every: int = 0,
     warmup_steps: int | None = None, eval_initial: bool = False,
     resume_from: tuple[Path, dict] | None = None, stop_on_success: bool = False,
+    selection_metric: str = "success_then_distance",
 ) -> dict:
+    if selection_metric not in ("success_then_distance", "success_then_time"):
+        raise ValueError("Unknown model selection metric.")
     custom_warmup = warmup_steps is not None
     if warmup_steps is None:
         warmup_steps = first_update_step = WARMUP_STEPS
@@ -358,7 +372,7 @@ def train(
         if eval_every:
             config["eval_every"] = eval_every
         if eval_initial or eval_every:
-            config["selection_metric"] = "success_then_distance"
+            config["selection_metric"] = selection_metric
         if checkpoint_every:
             config["checkpoint_every"] = checkpoint_every
         if stop_on_success:
@@ -436,7 +450,7 @@ def train(
             with closing(make_env(state_dim, reward_mode)) as evaluation_env:
                 evaluation_state, _ = evaluation_env.reset()
                 episode = evaluate_episode(evaluation_env, online, evaluation_state, action_repeat=action_repeat)
-            score = (episode["success"], episode["distance"])
+            score = evaluation_score(episode, selection_metric)
             is_best = best_score is None or score > best_score
             evaluation = {
                 "environment_steps": step, "training_agent_decisions": decisions,
@@ -618,6 +632,7 @@ def resume_training(
         initial_epsilon=config["epsilon_start"], checkpoint_every=config.get("checkpoint_every", 0),
         warmup_steps=warmup_steps, eval_initial=config.get("eval_initial", False),
         stop_on_success=stop_on_success,
+        selection_metric=config.get("selection_metric", "success_then_distance"),
         resume_from=(checkpoint_path, checkpoint), **{key: config[key] for key in SCALING_OPTIONS},
     )
 
@@ -695,6 +710,10 @@ def main() -> None:
         help="Evaluate the starting model and include it in best-checkpoint selection.",
     )
     training.add_argument("--run-name", required=True)
+    training.add_argument(
+        "--selection-metric", choices=("success_then_distance", "success_then_time"),
+        default="success_then_distance", help="Select successful models by distance or shorter simulation time.",
+    )
     training.add_argument("--eval-every", type=int, default=0, help="Evaluate every N training steps (0 disables it).")
     training.add_argument(
         "--stop-on-success", action="store_true",
@@ -750,6 +769,7 @@ def main() -> None:
             init_checkpoint=args.init_checkpoint, initial_epsilon=args.initial_epsilon,
             checkpoint_every=args.checkpoint_every,
             warmup_steps=args.warmup_steps, eval_initial=args.eval_initial, stop_on_success=args.stop_on_success,
+            selection_metric=args.selection_metric,
         )
     elif args.command == "resume":
         result = resume_training(args.checkpoint, args.run_name, args.total_steps, stop_on_success=args.stop_on_success)
