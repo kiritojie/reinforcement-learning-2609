@@ -1,25 +1,60 @@
-FAILURE_PENALTY = 2.0
-SUCCESS_BONUS = 10.0
+# General parameters
+DISTANCE_SCALE = 400.0
+TIME_WEIGHT = 0.01
 
-def baseline_reward(previous_frame, action, next_frame, info):
-    reward = next_frame['score'] - previous_frame['score']
+#improved version parameters
+REFERENCE_HEIGHT = 544.625
+POSTURE_WEIGHT = 0.2
 
+# progress and d_time calculations
+def get_progress_and_dt(previous_frame, next_frame):
+    progress = (next_frame["view_target_x"]
+                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+    return progress, dt
+
+
+# Terminal reward calculation
+def apply_terminal_reward(reward, info, failure_penalty, success_bonus):
     if info["failed"]:
-        reward -= FAILURE_PENALTY
+        reward -= failure_penalty
 
     if info["success"]:
-        reward += SUCCESS_BONUS
+        reward += success_bonus
 
     return reward
 
 
-# Improved reward function
 
-#parameters
-DISTANCE_SCALE = 400.0
-REFERENCE_HEIGHT = 544.625
-POSTURE_WEIGHT = 0.2
-TIME_WEIGHT = 0.01
+# Gait motion calculation
+def foot_separation(frame):
+    return (
+        frame["bodies"][3]["x"]
+        - frame["bodies"][11]["x"]
+    ) / DISTANCE_SCALE
+
+
+def get_gait_motion(previous_frame, next_frame, dt):
+    motion = abs(
+        foot_separation(next_frame)
+        - foot_separation(previous_frame)
+    ) / dt if dt > 0 else 0.0
+
+    return min(motion / LEG_MOTION_REF, 1.0)
+
+
+#Baseline reward function
+FAILURE_PENALTY = 2.0
+SUCCESS_BONUS = 10.0
+def baseline_reward(previous_frame, action, next_frame, info):
+    reward = next_frame['score'] - previous_frame['score']
+
+    reward = apply_terminal_reward(reward, info, FAILURE_PENALTY, SUCCESS_BONUS)
+
+    return reward
+
+
+# Improved reward function (Dense + Posture)
 
 def normalized_height(frame):
 
@@ -32,130 +67,89 @@ def normalized_height(frame):
 
 def improved_reward(previous_frame, action, next_frame, info):
 
-    progress = (
-        next_frame["view_target_x"] - previous_frame["view_target_x"]
-    ) / DISTANCE_SCALE
+    progress, dt = get_progress_and_dt(previous_frame, next_frame)    
 
     posture = POSTURE_WEIGHT * (normalized_height(next_frame) 
         - normalized_height(previous_frame))
 
-    time_penalty = TIME_WEIGHT * (
-        next_frame["sim_time"] - previous_frame["sim_time"]
-    )
+    time_penalty = TIME_WEIGHT * dt
 
     reward = progress + posture - time_penalty
 
-    if info["failed"]:
-        reward -= FAILURE_PENALTY
-
-    if info["success"]:
-        reward += SUCCESS_BONUS
+    reward = apply_terminal_reward(reward, info, FAILURE_PENALTY, SUCCESS_BONUS)
 
     return float(reward)
 
 
 
-# Reward V2
+# No Posture Reward
+def no_posture_reward(previous_frame, action, next_frame, info):
+
+    progress, dt = get_progress_and_dt(previous_frame, next_frame)
+    
+    reward = progress - TIME_WEIGHT * dt
+
+    reward = apply_terminal_reward(reward, info, FAILURE_PENALTY, SUCCESS_BONUS)
+
+    return float(reward)
+
+
+
+# gait Reward V2
 GAIT_WEIGHT = 2.0
 LEG_MOTION_REF = 1.0
 
 
 def gait_reward_v2(previous_frame, action, next_frame, info):
 
-    progress = (next_frame["view_target_x"]
-                - previous_frame["view_target_x"]) / DISTANCE_SCALE
-
-    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+    progress, dt = get_progress_and_dt(previous_frame, next_frame)
 
     # Dynamic leg motion
-    def foot_separation(frame):
-        return (frame["bodies"][3]["x"]
-                - frame["bodies"][11]["x"]) / DISTANCE_SCALE
-
-    motion = abs(foot_separation(next_frame)
-                 - foot_separation(previous_frame)) / dt if dt > 0 else 0.0
-
-    gait = min(motion / LEG_MOTION_REF, 1.0)
+    gait = get_gait_motion(previous_frame, next_frame, dt)
 
     reward = progress + GAIT_WEIGHT * max(progress, 0) * gait - TIME_WEIGHT * dt
 
-    if info["failed"]:
-        reward -= FAILURE_PENALTY
-
-    if info["success"]:
-        reward += SUCCESS_BONUS
+    reward = apply_terminal_reward(reward, info, FAILURE_PENALTY, SUCCESS_BONUS)
 
     return float(reward)
 
-# Reward V3
+# gait Reward V3
 PROGRESS_WEIGHT = 5.0
 GAIT_PENALTY = 0.5
 
 
 def gait_reward_v3(previous_frame, action, next_frame, info):
 
-    progress = (next_frame["view_target_x"]
-                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+    progress, dt = get_progress_and_dt(previous_frame, next_frame)
 
-    dt = next_frame["sim_time"] - previous_frame["sim_time"]
-
-    def foot_separation(frame):
-        return (frame["bodies"][3]["x"]
-                - frame["bodies"][11]["x"]) / DISTANCE_SCALE
-
-    motion = abs(foot_separation(next_frame)
-                 - foot_separation(previous_frame)) / dt if dt > 0 else 0.0
-
-    gait = min(motion / LEG_MOTION_REF, 1.0)
+    gait = get_gait_motion(previous_frame, next_frame, dt)
 
     reward = PROGRESS_WEIGHT * (
         progress - GAIT_PENALTY * max(progress, 0) * (1 - gait)
     ) - TIME_WEIGHT * dt
 
-    if info["failed"]:
-        reward -= FAILURE_PENALTY
-
-    if info["success"]:
-        reward += SUCCESS_BONUS
+    reward = apply_terminal_reward(reward, info, FAILURE_PENALTY, SUCCESS_BONUS)
 
     return float(reward)
 
-# No Posture Reward
-def no_posture_reward(previous_frame, action, next_frame, info):
 
-    progress = (next_frame["view_target_x"]
-                - previous_frame["view_target_x"]) / DISTANCE_SCALE
-
-    dt = next_frame["sim_time"] - previous_frame["sim_time"]
-
-    reward = progress - 0.01 * dt
-
-    if info["failed"]:
-        reward -= 2.0
-
-    if info["success"]:
-        reward += 10.0
-
-    return float(reward)
 
 
 # V3-A-F10 Reward
+FINAL_FAILURE_PENALTY = 10.0
+FINAL_SUCCESS_BONUS = 10.0
+FINAL_PROGRESS_WEIGHT = 5.0
 def v3a_f10_reward(previous_frame, action, next_frame, info):
 
-    progress = (next_frame["view_target_x"]
-                - previous_frame["view_target_x"]) / DISTANCE_SCALE
+    progress, dt = get_progress_and_dt(previous_frame, next_frame)
 
-    dt = next_frame["sim_time"] - previous_frame["sim_time"]
+    reward = FINAL_PROGRESS_WEIGHT * progress - TIME_WEIGHT * dt
 
-    reward = 5.0 * progress - 0.01 * dt
-
-    if info["failed"]:
-        reward -= 10.0
-
-    if info["success"]:
-        reward += 10.0
+    reward = apply_terminal_reward(reward, info, FINAL_FAILURE_PENALTY, FINAL_SUCCESS_BONUS)
 
     return float(reward)
+
+
 
 # Reward selector
 def get_reward_function(mode):
@@ -163,9 +157,9 @@ def get_reward_function(mode):
     reward_functions = {
         "baseline": baseline_reward,
         "improved": improved_reward,
+        "no_posture": no_posture_reward,
         "gait_v2": gait_reward_v2,
         "gait_v3": gait_reward_v3,
-        "no_posture": no_posture_reward,
         "v3a_f10": v3a_f10_reward,
     }
 
